@@ -672,7 +672,9 @@ Tesseract.js 6.0.1, Tesseract.js-core 6.0.0 and Tesseract English traineddata
    See the License for the specific language governing permissions and
    limitations under the License.
 
-Kokoro-82M v1.0 generated pronunciation audio (af_heart and bf_emma)
+Misaki English pronunciation data, converted to IPA and bundled for offline lookup.
+https://github.com/hexgrad/misaki
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -874,24 +876,3 @@ Kokoro-82M v1.0 generated pronunciation audio (af_heart and bf_emma)
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
-
-Piper generated pronunciation audio
-American English: Kristin, a model by Bryce Beattie trained on public-domain LibriVox recordings.
-https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium
-British English: Cori Samuel, via Hi-Fi Multi-Speaker English TTS Dataset (NVIDIA Corporation), CC BY 4.0.
-https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium
-https://creativecommons.org/licenses/by/4.0/
-
-Wikimedia Commons source recordings
-
-water (en-GB) · Association Shtooka, Judith Franck
-https://commons.wikimedia.org/?curid=9028948
-CC BY 3.0 US: https://creativecommons.org/licenses/by/3.0/us/
-
-water (en-US) · Dvortygirl
-https://commons.wikimedia.org/?curid=718817
-CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
-
-listen (en-US) · Dvortygirl
-https://commons.wikimedia.org/?curid=112398424
-CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
