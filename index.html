@@ -1,0 +1,2114 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9f8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="description" content="粘贴文字或导入文件，单击英文单词即可听英式或美式发音并查看释义。">
+<meta name="apple-mobile-web-app-title" content="点读机">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>点读机</title>
+<style>
+:root{color-scheme:light;--paper:#f7f9f8;--white:#fff;--ink:#172e2a;--teal:#06525c;--teal-dark:#083a3d;--muted:#526863;--line:#dbe5e0;--pale:#edf4f0;--lime:#d9f598;--lime-deep:#d0ed84;--red:#a23f34;--ui:"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif;--english:Georgia,"Times New Roman",serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;font:15px/1.55 var(--ui);color:var(--ink);background:var(--paper)}button,textarea,select{font:inherit}button,select{color:inherit}button{cursor:pointer}button:disabled{cursor:default}a{color:var(--teal);text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:4px}button[hidden],[hidden]{display:none!important}p,h1,h2,h3{margin:0}::selection{background:var(--lime);color:var(--ink)}
+.wrap{width:min(1120px,calc(100% - 72px));margin-inline:auto}.skip{position:fixed;z-index:6;top:10px;left:10px;transform:translateY(-150%);background:#fff;padding:12px 18px;border-radius:8px}.skip:focus{transform:none}
+.topbar{border-bottom:1px solid var(--line);background:#fbfcfb}.topbar-inner{display:flex;min-height:76px;align-items:center;justify-content:space-between;gap:14px}.brand,.accents,.actions,.file-content,.panel-meta,.panel-title,.reader-tools,.pager,.audio-status{display:flex;align-items:center}.brand{gap:11px;font-size:19px;font-weight:750;letter-spacing:.04em;white-space:nowrap}.mark{min-width:42px;height:42px;border-radius:13px;background:var(--lime);color:var(--teal-dark);display:grid;place-items:center}.mark .wave{--height:20px;gap:3px}.wave{display:inline-flex;height:var(--height,19px);align-items:center;justify-content:center;gap:2px;vertical-align:middle;flex:none}.wave i{width:2px;height:35%;border-radius:5px;background:currentColor;display:block}.wave i:nth-child(2),.wave i:nth-child(4){height:68%}.wave i:nth-child(3){height:100%}.wave i:nth-child(5){height:44%}.accents{gap:12px}.top-label{font-size:13px;color:var(--muted);white-space:nowrap}.switch{display:flex;padding:3px;gap:3px;border:1px solid var(--line);border-radius:99px;background:var(--pale)}.switch button{border:0;border-radius:99px;padding:5px 13px;min-height:36px;background:transparent;white-space:nowrap;font-size:14px;font-weight:670}.switch button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}.switch button:hover:not([aria-pressed="true"]){background:#dce9e3}
+.intro{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:54px 0 38px}.intro-content{position:relative;z-index:1;animation:arrive .52s ease both}h1{font-size:clamp(38px,5vw,66px);font-weight:780;letter-spacing:-.07em;line-height:1.16}.intro h1 span{color:var(--teal)}.intro p{font-size:clamp(14px,1.55vw,16px);color:var(--muted);margin-top:15px;letter-spacing:.02em}.contours{position:absolute;z-index:-1;left:50%;top:52%;width:min(1250px,100%);height:226px;transform:translate(-50%,-50%);mask-image:linear-gradient(90deg,transparent 0%,#000 12%,transparent 38%,transparent 62%,#000 88%,transparent 100%);pointer-events:none}.contours i{position:absolute;inset:calc(8px + var(--i)*8px) calc(18px + var(--i)*13px);border:1px solid #c8dfd4;border-radius:50%;transform:rotate(-8deg)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.84fr) minmax(0,1fr);align-items:start;gap:18px;padding-bottom:24px}.main-column{display:grid;gap:15px;min-width:0}.card{min-width:0;border:1px solid var(--line);border-radius:21px;background:var(--white);box-shadow:0 5px 18px #1b493907}.input-card{padding:19px 22px 17px}.card-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.card h2,.collection-label{font-size:15px;font-weight:780;letter-spacing:.025em}.label-group{display:flex;align-items:center;gap:8px}.label-icon{color:var(--teal);font:600 18px/1.1 Georgia,serif}.actions{gap:5px;flex-wrap:wrap;justify-content:flex-end}.quiet,.outline{border:1px solid transparent;background:none;border-radius:9px;font-size:13px;font-weight:650;padding:7px 9px;min-height:34px;white-space:nowrap;color:var(--teal)}.quiet:not(:disabled):hover,.outline:not(:disabled):hover{background:var(--pale)}.quiet:disabled{color:#647b73;opacity:.66}.file-button{display:inline-flex;align-items:center;gap:7px;border-color:#cfdfd8;background:#f4f8f6}.upload-icon{width:15px;height:14px;display:inline-block;border:1.5px solid currentColor;border-top:0;border-radius:2px;position:relative;margin-top:4px}.upload-icon::before{content:"";position:absolute;width:5.5px;height:5.5px;left:4px;top:-4px;border-top:1.5px solid currentColor;border-left:1.5px solid currentColor;transform:rotate(45deg)}.upload-icon::after{content:"";position:absolute;width:1.5px;height:8px;top:-3px;left:6px;background:currentColor}
+.input-zone{border:1px solid #dce7e1;background:#f6f9f7;border-radius:12px;overflow:hidden;transition:border-color .18s,background .18s}.input-zone.dragging{border-color:var(--teal);background:#e4f1de;box-shadow:0 0 0 3px #d1e8bb}.input-zone:focus-within{border-color:#72978b;box-shadow:0 0 0 2px #dbece4}textarea{display:block;width:100%;padding:13px 15px 9px;border:0;min-height:83px;height:83px;resize:vertical;background:transparent;color:var(--ink);line-height:1.55;outline:none!important;tab-size:4}textarea::placeholder{color:#657a71}.source-meta{min-height:35px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 13px 8px;color:var(--muted);font-size:12px}.source-meta .file-status{max-width:100%;overflow-wrap:anywhere}.file-status[data-tone="error"]{color:var(--red)}.file-status[data-tone="good"]{color:var(--teal)}.source-meta .quiet{margin:-4px -4px -4px 0;padding:2px 6px;min-height:27px;flex:none}
+.reader-card{padding:17px 22px 18px;min-height:284px}.reader-card .card-heading{padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:14px}.reader-tools{gap:10px}.word-count{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.reading{font:clamp(22px,2.55vw,32px)/1.58 var(--english);color:#243f38;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;min-height:122px;max-height:480px;overflow:auto;padding:1px 2px 2px;scrollbar-color:#aec8b9 transparent;scrollbar-width:thin}.reading .word{appearance:none;display:inline;background:none;border:0;color:inherit;font:inherit;line-height:inherit;vertical-align:baseline;border-radius:5px;padding:1px .045em;text-align:inherit;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:#92b0a1;text-decoration-thickness:1px;text-underline-offset:.17em;text-decoration-skip-ink:auto;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .13s,color .13s;touch-action:manipulation}.reading .word:hover{background:#e7f0e5;color:var(--teal-dark)}.reading .word[aria-pressed="true"]{background:var(--lime);color:#1d4137;text-decoration-color:transparent}.reading .word[data-speaking="true"]{color:#064e48;text-decoration:underline;text-decoration-thickness:2px}.reading .word:focus-visible{outline-offset:1px}.reader-empty{font:15px/1.65 var(--ui);white-space:normal;margin-block:9px;color:var(--muted)}.reader-footer{min-height:29px;display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}.reader-help{color:var(--muted);font-size:12px}.pager{gap:4px;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}.pager .quiet{padding:5px 8px;min-height:29px;font-size:16px;font-weight:400}.pager .quiet:disabled{opacity:.43}
+.dictionary{position:sticky;top:14px;overflow:hidden;isolation:isolate}.dictionary-head{padding:19px 22px 22px;background:var(--teal-dark);color:#fff;position:relative;isolation:isolate;overflow:hidden}.dictionary-head::after{content:"";position:absolute;z-index:-1;width:290px;height:290px;right:-171px;top:-124px;border-radius:50%;border:1px solid #91c5ab30;box-shadow:0 0 0 13px #91c5ab12,0 0 0 26px #91c5ab12,0 0 0 39px #91c5ab12,0 0 0 52px #91c5ab12;pointer-events:none}.panel-meta{justify-content:space-between;gap:10px;margin-bottom:12px}.dictionary-head h2{color:#d4eee0;font-size:13px;letter-spacing:.07em}.panel-title{justify-content:space-between;gap:10px;min-height:60px}.entry-word{font:clamp(34px,4.2vw,51px)/1.02 var(--english);letter-spacing:-.048em;min-width:0;overflow-wrap:anywhere}.entry-word.is-empty{font:700 23px/1.25 var(--ui);letter-spacing:0}.replay{min-width:46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--lime);border:0;color:var(--teal-dark);box-shadow:0 2px 9px #061e1b21;transition:transform .17s,background .17s}.replay:focus-visible,.close-sheet:focus-visible{outline-color:var(--lime)}.replay:disabled{opacity:.38}.replay:hover:enabled{transform:translateY(-2px);background:#edfbbb}.replay:active:enabled{transform:translateY(1px)}.replay[data-speaking="true"] .wave i{animation:bar .6s ease-in-out infinite alternate;animation-delay:calc(var(--bar,0)*-.11s)}.wave i:nth-child(2){--bar:1}.wave i:nth-child(3){--bar:2}.wave i:nth-child(4){--bar:3}.wave i:nth-child(5){--bar:4}.close-sheet{display:none;color:#fff;background:#ffffff10;border:1px solid #ffffff42;border-radius:8px;width:36px;height:36px;font-size:23px;line-height:1}.phonetic-line{color:#cce4db;display:flex;min-height:22px;align-items:baseline;gap:8px;margin-top:8px;font-size:13px;overflow-wrap:anywhere}.phonetic-dialect{font-size:11px;white-space:nowrap;flex:none}.entry-ipa{font:18px/1.2 "Segoe UI",Arial,sans-serif}.audio-notice{margin-top:8px;font-size:12px;color:#f3edae;overflow-wrap:anywhere}.dictionary-body{min-height:218px;padding:17px 22px 16px;max-height:min(55vh,465px);overflow:auto;scrollbar-color:#aec8b9 transparent;scrollbar-width:thin}.empty-entry,.muted{color:var(--muted);font-size:13px}.entry-section+.entry-section{padding-top:13px;margin-top:13px;border-top:1px solid var(--line)}.entry-section h3{font-size:12px;letter-spacing:.06em;color:var(--teal);margin-bottom:6px}.meaning{margin:4px 0;font-size:14px;overflow-wrap:anywhere}.pos{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:4px;background:#eaf2eb;color:var(--teal-dark);font-size:11px;vertical-align:1px;white-space:nowrap}.example{color:var(--muted);font:italic 17px/1.45 var(--english);overflow-wrap:anywhere}.chips{display:flex;flex-wrap:wrap;gap:5px 6px}.chip{padding:3px 7px;border:1px solid #dbe8e1;border-radius:6px;background:#f7fbf7;color:#244d44;font:14px/1.4 var(--english);overflow-wrap:anywhere;max-width:100%;text-align:left}.chip:hover{border-color:#8bb2a2;background:#e5f2e6}.dictionary-source{font-size:11px;color:var(--muted);margin-top:14px}.dictionary-source a+a{margin-left:8px}.links a+a{margin-left:12px}
+.foot{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:13px 0 22px;font-size:12px;color:var(--muted)}.audio-status{gap:7px;min-height:28px;flex-wrap:wrap}.dot{width:7px;height:7px;border-radius:50%;background:#568f65;flex:none}.dot[data-off="true"]{background:#9d6838}.settings{position:relative}.settings summary,.help summary{cursor:pointer;min-height:28px;padding:3px 0;color:var(--teal)}.settings summary{display:inline-block;text-decoration:underline;text-underline-offset:3px}.settings summary::-webkit-details-marker{display:none}.settings-box{position:absolute;z-index:4;bottom:34px;left:0;width:min(315px,calc(100vw - 50px));background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;box-shadow:0 12px 35px #0b3f3826}.settings label,.settings select{display:block;width:100%}.settings select{background:#f6f9f7;border:1px solid #cbded4;border-radius:7px;padding:8px;margin:5px 0 7px}.help{max-width:420px}.help p{margin:5px 0 8px}.licenses{margin-top:5px}.licenses pre{max-width:min(365px,77vw);max-height:140px;overflow:auto;white-space:pre-wrap;font-size:10px}.sheet-spacer{display:none}.tip{font-size:12px}
+@keyframes arrive{from{transform:translateY(9px);opacity:0}to{transform:none;opacity:1}}@keyframes bar{from{transform:scaleY(.53)}to{transform:scaleY(1.12)}}
+@media(max-width:810px){.wrap{width:calc(100% - 42px)}.workspace{gap:13px;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}.input-card,.reader-card,.dictionary-head,.dictionary-body{padding-inline:16px}.intro{padding:39px 0 30px}.reading{font-size:26px}}
+@media(max-width:680px){.wrap{width:calc(100% - 30px)}.topbar-inner{min-height:62px}.brand{font-size:17px;gap:7px}.mark{width:36px;min-width:36px;height:36px;border-radius:10px}.top-label{display:none}.switch button{padding-inline:11px;min-height:40px}.intro{padding:32px 0 24px}.intro p{margin-top:10px}.contours{height:170px}.workspace{grid-template-columns:minmax(0,1fr);padding-bottom:15px}.main-column{gap:12px}.card{border-radius:16px}.input-card{padding-top:11px;padding-bottom:12px}.card-heading{gap:5px;margin-bottom:7px}.actions{gap:2px}.actions .quiet{min-height:42px;padding-inline:6px}.actions .file-button{padding-inline:8px}.reader-card{min-height:240px;padding-top:13px;padding-bottom:12px}.reader-card .card-heading{min-height:27px;margin-bottom:9px;padding-bottom:8px}.reading{font-size:25px;line-height:1.55;max-height:60dvh}.reader-footer{margin-top:7px}.dictionary{display:none;position:fixed;left:0;right:0;top:auto;bottom:0;z-index:5;max-height:51dvh;border-radius:19px 19px 0 0;box-shadow:0 -11px 35px #142e2a26}.dictionary[data-open="true"]{display:flex;flex-direction:column}.dictionary-head{padding-top:9px;padding-bottom:10px;flex:none}.dictionary-body{max-height:none;min-height:0;padding-top:12px;padding-bottom:max(15px,env(safe-area-inset-bottom));overflow:auto}.panel-meta{margin-bottom:2px}.panel-title{min-height:39px}.entry-word{font-size:35px}.replay{height:43px;width:43px;min-width:43px}.phonetic-line{margin-top:2px}.close-sheet{display:inline-block}.foot{flex-wrap:wrap;padding-top:7px}.sheet-spacer[data-open="true"]{display:block;height:49dvh}.settings-box{bottom:auto;top:34px}}
+@media(max-width:365px){.wrap{width:calc(100% - 22px)}.input-card,.reader-card{padding-inline:11px}.actions .quiet{font-size:12px;padding-inline:4px}.file-button .upload-icon{display:none}.reader-tools{gap:4px}.reader-help{font-size:11px}.contours{display:none}}
+.foot-tools{display:flex;align-items:flex-start;gap:17px;flex-wrap:wrap}.background{position:relative;min-width:max-content}.background summary{cursor:pointer;color:var(--teal);white-space:nowrap;min-height:28px;padding:3px 0}.background-box{position:absolute;z-index:4;right:0;bottom:33px;width:min(330px,calc(100vw - 42px));padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 12px 35px #0b3f3826}.background-box p{margin:7px 0 0;overflow-wrap:anywhere}.background-box audio{display:block;width:100%;height:38px;margin-top:8px}.background-box .quiet{padding-inline:9px;color:var(--teal)}.background-note{color:var(--muted)}
+@media(max-width:680px){.background-box{right:auto;left:0;bottom:auto;top:32px}.foot-tools{gap:13px}}
+.mode-nav{display:flex;align-items:center;gap:5px}.mode-nav button{background:transparent;border:0;border-radius:8px;padding:8px 12px;font-size:14px;white-space:nowrap;color:var(--muted)}.mode-nav button[aria-current="page"]{background:var(--pale);color:var(--teal-dark);font-weight:750}.mode-nav button:hover{background:var(--pale)}
+.file-pane{padding-top:30px;min-width:0}.file-drop{border:1px dashed #a6c2b4;border-radius:20px;background:#edf4f0;text-align:center;padding:56px 22px 44px;margin-bottom:21px}.file-drop h1{font-size:clamp(31px,4.5vw,52px);letter-spacing:-.05em}.file-drop p{margin:13px 0;color:var(--muted)}.file-drop .file-button{background:var(--teal-dark);color:#fff;padding:9px 15px;min-height:43px}.file-drop.dragging{background:#e1efdb;border-color:var(--teal)}.file-pane[data-loaded="true"] .file-drop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;text-align:left;padding:12px 14px;border-radius:11px}.file-pane[data-loaded="true"] .file-drop h1,.file-pane[data-loaded="true"] .file-drop .formats{display:none}.file-pane[data-loaded="true"] .file-drop p{margin:0}.file-status:empty{display:none}.file-name{font-size:clamp(24px,4vw,39px);line-height:1.25;letter-spacing:-.045em;overflow-wrap:anywhere}.file-count{display:block;color:var(--muted);font-size:13px;margin-top:10px}.file-article{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(19px,4.4vw,57px);min-height:240px}.file-article header{border-bottom:1px solid var(--line);padding-bottom:21px;margin-bottom:25px}.file-reading{max-height:none!important;overflow:visible!important;min-height:0;font-size:clamp(21px,2.3vw,29px);line-height:1.78;padding:0}.file-continuation{margin-top:19px}.file-workspace{grid-template-columns:minmax(0,1fr) minmax(290px,345px);align-items:start}.file-workspace>.dictionary{margin-top:30px;top:88px}body[data-view="file"] .topbar{position:sticky;top:0;z-index:3}.entry-back{font:inherit;font-size:12px;color:#fff;background:#ffffff14;border:1px solid #ffffff40;border-radius:7px;padding:5px 9px;cursor:pointer;margin-left:auto}.entry-back:focus-visible{outline-color:var(--lime)}.official-links{display:flex;flex-wrap:wrap;gap:7px 10px;margin-bottom:14px}.official-links a{display:inline-block;font-size:12px;font-weight:700;background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:5px 8px}.entry-source{font-size:12px;color:var(--muted);margin:0 0 9px}.inline-lex{font:inherit;color:inherit;background:none;border:0;padding:0;display:inline;text-decoration:underline;text-decoration-color:#a4b9ad;text-underline-offset:.17em}.inline-lex:hover{background:var(--pale);color:var(--teal)}.wordnet-example{display:block;margin-top:4px}.entry-focus:focus{outline:2px solid var(--lime);outline-offset:4px}
+@media(max-width:900px){.file-workspace{grid-template-columns:minmax(0,1fr)}.file-workspace>.dictionary{display:none;position:fixed;left:0;right:0;top:auto;bottom:0;z-index:5;max-height:48dvh;border-radius:19px 19px 0 0;box-shadow:0 -11px 35px #142e2a26}.file-workspace>.dictionary[data-open="true"]{display:flex;flex-direction:column}.file-workspace .dictionary-head{flex:none;padding-top:9px;padding-bottom:10px}.file-workspace .dictionary-body{min-height:0;max-height:none}.file-workspace .close-sheet{display:inline-block}body[data-view="file"] .sheet-spacer[data-open="true"]{display:block;height:47dvh}}
+@media(max-width:540px){.topbar-inner{flex-wrap:wrap;gap:4px 10px;padding-top:8px}.mode-nav{order:3;width:100%;border-top:1px solid var(--line);padding:4px 0;gap:8px}.mode-nav button{flex:1;min-height:37px}.file-pane{padding-top:17px}.file-article{padding:19px}.file-article header{padding-bottom:15px;margin-bottom:17px}.file-drop{padding:36px 13px 29px}}
+.file-workspace{--book-chrome:76px;grid-template-columns:minmax(0,1fr) minmax(265px,320px)}
+.file-workspace:has(.file-pane[data-loaded="true"]){padding-bottom:10px}
+.file-pane[data-loaded="true"]{padding-top:15px}
+.file-pane[data-loaded="true"] .file-drop{margin:0 0 7px;padding:0 2px;border:none;background:transparent;min-height:0;flex-wrap:nowrap}
+.file-pane[data-loaded="true"] .file-drop .file-button{margin-left:auto;min-height:33px;background:transparent;color:var(--teal);border-color:var(--line);padding:4px 9px;flex:none}
+.file-pane[data-loaded="true"] .file-status{font-size:12px;overflow-wrap:anywhere}
+.book{--book-font:25px;--book-paper:#fcfaf3;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:230px;height:min(960px,calc(100dvh - var(--book-chrome) - 66px));padding:0 clamp(18px,3.7vw,53px);background:var(--book-paper);border-color:#e5deca;box-shadow:0 8px 32px #4a3e2810}
+.book .book-heading{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 8px;margin:0;border-bottom:1px solid #e8e0ce;color:#5b5b4c}
+.book .file-name{font:650 13px/1.3 var(--ui);letter-spacing:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.book-type{display:flex;align-items:center;gap:4px;flex:none}.book-type button{min-width:38px;min-height:34px;padding:2px 6px;border:1px solid #e2dac6;border-radius:7px;background:#fffdfa;color:#4e5348;font:600 14px var(--ui)}.book-type button:hover:not(:disabled){background:#ede9dc}.book-type button:disabled{opacity:.36}.book-type output{min-width:28px;text-align:center;font:12px var(--ui)}
+.book-page{min-height:0;min-width:0;margin:clamp(10px,2.2vh,23px) 0;position:relative}
+.book .file-reading{height:100%;max-height:none!important;min-height:0;margin:0;padding:0;overflow:hidden!important;overscroll-behavior:contain;touch-action:pan-y;font-size:var(--book-font);line-height:1.66;color:#2f3d36;user-select:text}
+.book .file-reading .word{text-decoration-color:#a4ad9c}
+.book .book-paragraph+.book-paragraph{margin-top:.58em}
+.book:focus{outline:none}.book:focus-visible{outline:1px solid #a4b49e;outline-offset:2px}
+.book .book-measure{position:absolute!important;left:0;top:0;width:100%;height:0;visibility:hidden;pointer-events:none;contain:layout style}
+.book-nav{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(5px,1.3vw,17px);border-top:1px solid #e8e0ce;padding:7px 0 max(8px,env(safe-area-inset-bottom));min-height:57px}
+.book-turn{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:42px;padding:4px 11px;border:1px solid #d5daca;border-radius:8px;background:#edf0e5;color:#293d30;font-size:13px;font-weight:700;white-space:nowrap}
+.book-turn:hover:not(:disabled){background:#dbe8d5}.book-turn:disabled{opacity:.35}.book-turn span{font-size:18px;line-height:1}
+.book-progress{min-width:0;text-align:center;color:#626657;font-size:11px;line-height:1.1;font-variant-numeric:tabular-nums}.book-progress input{display:block;width:100%;height:24px;margin:0;cursor:pointer;accent-color:#436754}.book-progress input:disabled{cursor:default}
+.book-nav-meta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:27px;white-space:nowrap}.book-jump{display:flex;align-items:center;gap:4px;color:#586451}.book-jump #book-page-number{appearance:none;min-width:34px;width:43px;height:25px;padding:0 2px;border:1px solid #d9dccb;border-radius:5px;text-align:center;font-family:inherit;background:#fffefa;cursor:text;color:var(--ink)}.book-jump button,.book-overview-button{min-height:27px;padding:2px 6px;border:1px solid #d9dccb;border-radius:5px;background:#f4f5ed;color:#385043;font-size:12px;white-space:nowrap}.book-jump button:hover,.book-overview-button:hover{background:#e5ece2}.book-overview-button{font-weight:700}.book-index-note{color:#526251;font-size:11px;line-height:1.2;padding-top:4px;min-height:0}.book-index-note:empty{display:none}
+.book-overview{width:min(680px,calc(100% - 26px));max-height:min(83dvh,760px);border:1px solid #d4ddcc;border-radius:16px;padding:0;color:var(--ink);background:#f9faf5;box-shadow:0 22px 72px #162b2440}.book-overview::backdrop{background:#142b25a0}.book-overview-header{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 19px;border-bottom:1px solid var(--line);background:#f2f6ee}.book-overview-header h2{font-size:17px}.book-overview-header p{font-size:12px;color:var(--muted);margin-top:3px}.book-overview-close{padding:4px 9px;background:#fff;border:1px solid var(--line);border-radius:7px;font-size:13px;min-height:34px;flex:none}.book-overview-list{--overview-columns:3;--overview-row:138px;position:relative;height:min(65dvh,650px);overflow:auto;margin:12px 13px;overscroll-behavior:contain}.book-overview-track{position:relative}.book-overview-grid{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:repeat(var(--overview-columns),minmax(0,1fr));gap:8px}.book-thumbnail{display:flex;flex-direction:column;gap:7px;min-width:0;height:calc(var(--overview-row) - 8px);overflow:hidden;padding:9px 11px;border:1px solid #e0dbc5;border-radius:8px;background:var(--book-paper,#fcfaf3);text-align:left}.book-thumbnail:hover,.book-thumbnail[aria-current="page"]{border-color:#70937b;background:#eef3e8}.book-thumbnail strong{color:#45604e;font-size:12px;line-height:1.2}.book-thumbnail span{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:5;color:#4a574c;white-space:pre-line;overflow-wrap:anywhere;font:13px/1.4 var(--english)}
+.book-index-note{position:absolute;z-index:2;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);max-width:95%;padding:4px 8px;border-radius:5px;background:#f2f5ed;box-shadow:0 1px 6px #53654825}
+.overview-mode{display:flex;gap:4px;align-items:center;padding:7px 13px 0}.overview-mode button{padding:4px 10px;min-height:33px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:13px}.overview-mode button[aria-pressed="true"]{background:#e7efe4;border-color:#d6e2d4;color:var(--teal-dark);font-weight:700}.book-overview-text{height:min(65dvh,650px);overflow:auto;margin:12px 13px;padding:10px 12px;border:1px solid #e0dbc5;border-radius:8px;background:#fcfaf3;overscroll-behavior:contain}.book-overview-passage{white-space:pre-wrap;overflow-wrap:anywhere;content-visibility:auto;contain-intrinsic-size:auto 320px;font:15px/1.65 var(--english)}
+.file-workspace>.dictionary{margin-top:54px;display:none}.file-workspace>.dictionary[data-open="true"]{display:flex;flex-direction:column}.file-workspace .close-sheet{display:inline-block}body[data-view="file"] .sheet-spacer{display:none!important}
+.dictionary-tabs{display:flex;gap:4px;flex:none;padding:6px 12px;border-bottom:1px solid var(--line);background:#f7faf8}.dictionary-tabs button{flex:1;min-height:36px;padding:4px 5px;border:1px solid transparent;border-radius:7px;background:transparent;color:#526863;font-size:13px;white-space:nowrap}.dictionary-tabs button:hover{color:var(--teal)}.dictionary-tabs button[aria-selected="true"]{background:#e4eee8;border-color:#d7e4dc;color:var(--teal-dark);font-weight:700}.publisher-card h3{font-size:16px;margin-bottom:8px}.publisher-card p{margin-bottom:13px}.chinese-definition{font-size:14px;line-height:1.6;margin:3px 0;white-space:pre-wrap}.dictionary-body h3{scroll-margin-top:8px}.more-senses summary{color:var(--teal);cursor:pointer;font-size:12px;margin-top:7px;min-height:25px}
+@media(max-width:950px){.file-workspace{grid-template-columns:minmax(0,1fr);width:min(690px,calc(100% - 42px))}.file-workspace>.dictionary{position:fixed;inset:auto 0 0;margin:0;z-index:5;max-height:47dvh;border-radius:16px 16px 0 0;box-shadow:0 -8px 26px #233b2e28}.file-workspace .dictionary-head{flex:none;padding:9px 16px 11px}.file-workspace .dictionary-body{max-height:none;min-height:0}.file-workspace .panel-meta{margin-bottom:2px}.file-workspace .panel-title{min-height:39px}.file-workspace .entry-word{font-size:35px}}
+@media(max-width:540px){.file-workspace{width:calc(100% - 20px)}.file-pane[data-loaded="true"]{padding-top:8px}.book{padding-inline:13px;height:calc(100dvh - var(--book-chrome) - 53px);border-radius:12px}.book-turn{padding-inline:7px;min-height:43px}.book-type button{min-width:35px}.book-type output{display:none}.book-page{margin:10px 0}.book .book-heading{padding-top:7px}.file-pane[data-loaded="true"] .file-drop{margin-bottom:5px}}
+@media(max-width:950px){.file-workspace>.dictionary[data-open="true"]{bottom:var(--book-nav-inset,76px);max-height:46dvh}.book-nav{position:relative;z-index:6;background:var(--book-paper)}}
+@media(max-width:540px){.book-nav-meta{gap:4px}.book-jump{gap:2px}.book-jump #book-page-number{width:33px;min-width:30px;height:31px}.book-jump button,.book-overview-button{padding-inline:4px;font-size:11px;min-height:33px}.book-overview-list{--overview-columns:2;--overview-row:122px}.book-thumbnail span{-webkit-line-clamp:4}.book-nav-meta #book-position{display:none}}
+@media(max-width:365px){.book-turn{padding-inline:6px}.book-turn span{display:none}}
+.quick-meaning{display:none;align-items:center;gap:8px;min-width:0;min-height:38px;padding:4px 9px;border:1px solid #e0dfcf;border-radius:7px;background:#f2f2e8;font-size:13px;line-height:1.25;color:#485448}.quick-meaning strong{color:var(--teal-dark);font-size:13px;flex:none;max-width:30%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quick-meaning .quick-gloss{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.book-quick-meaning{height:38px;margin:0 0 3px}.text-quick-meaning{margin:8px 0 0}
+body[data-compact-reader="true"] .quick-meaning{display:flex}body[data-compact-reader="true"] .dictionary,body[data-compact-reader="true"] .sheet-spacer{display:none!important}body[data-compact-reader="true"] .workspace{grid-template-columns:minmax(0,1fr)}
+@media (hover:none) and (pointer:coarse) and (max-height:600px) and (max-width:1000px){body[data-compact-reader="true"] .book{min-height:220px}body[data-compact-reader="true"] .book-page{margin-block:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.file-choices{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}.file-pane[data-loaded="true"] .file-choices{margin-left:auto}.file-pane[data-loaded="true"] .file-choices .file-button{margin-left:0}#wechat-pick[hidden],#android-updates[hidden]{display:none}
+.word,.book-turn,.book-overview-button{touch-action:manipulation}
+</style>
+</head>
+<body data-view="text">
+<a class="skip" id="skip-reading" href="#reader-card">跳到点读区</a>
+<header class="topbar"><div class="wrap topbar-inner">
+  <div class="brand"><span class="mark" aria-hidden="true"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></span>点读机</div>
+  <nav class="mode-nav" aria-label="阅读方式"><button id="text-mode" type="button" aria-current="page">文本点读</button><button id="file-mode" type="button">文件阅读</button></nav>
+  <div class="accents"><span class="top-label" id="accent-label">发音口音</span><div class="switch" role="group" aria-label="发音口音"><button type="button" data-accent="en-GB" aria-pressed="false">英音</button><button type="button" data-accent="en-US" aria-pressed="true">美音</button></div></div>
+</div></header>
+<main>
+  <section class="intro" id="text-intro" aria-labelledby="title" data-enter>
+    <div class="contours" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></div>
+    <div class="wrap intro-content"><h1 id="title">点击单词<span>，听发音</span></h1><p>粘贴文字，在点读区点击英文单词。</p></div>
+  </section>
+  <div class="wrap workspace" id="workspace">
+    <div class="main-column" id="text-pane">
+      <section class="card input-card" aria-labelledby="input-title">
+        <div class="card-heading"><div class="label-group"><span class="label-icon" aria-hidden="true">Aa</span><h2 id="input-title"><label for="source">原文</label></h2></div><div class="actions"><button type="button" class="quiet" id="demo">用示例</button></div></div>
+        <div class="input-zone"><textarea id="source" placeholder="在这里粘贴或输入文本…" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="text-status"></textarea><div class="source-meta"><span id="text-status" class="file-status" role="status"></span><button type="button" class="quiet" id="clear">清空</button></div></div>
+      </section>
+      <section class="card reader-card" id="reader-card" aria-labelledby="reader-title" tabindex="-1">
+        <div class="card-heading"><div class="label-group"><span class="label-icon wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h2 id="reader-title">点读区</h2></div><div class="reader-tools"><span class="word-count" id="count">0 个单词</span></div></div>
+        <div class="reading" id="reading" lang="en"></div>
+        <div class="quick-meaning text-quick-meaning" id="text-quick-meaning" role="status" aria-atomic="true"></div>
+        <div class="reader-footer"><span class="reader-help">单击单词播放，连点时朗读最新一个。</span><div class="pager" id="pager" hidden><button type="button" class="quiet" id="prev" aria-label="上一段">←</button><span id="page-number"></span><button type="button" class="quiet" id="next" aria-label="下一段">→</button></div></div>
+      </section>
+    </div>
+    <section class="file-pane" id="file-pane" aria-labelledby="file-title" hidden>
+      <div class="file-drop" id="drop"><div><h1 id="file-title">文件阅读</h1><p class="formats">拖入文件，或选择 PDF、Word、PPTX、电子书、图片和文本。</p><p id="file-status" class="file-status" role="status"></p></div><div class="file-choices"><button type="button" class="quiet file-button" id="pick"><span class="upload-icon" aria-hidden="true"></span><span id="file-action">选择文件</span></button><button type="button" class="quiet file-button" id="wechat-pick" hidden>微信导入</button></div><input id="file" type="file" hidden></div>
+      <article class="file-article book" id="file-article" tabindex="-1" aria-labelledby="file-name" hidden>
+        <header class="book-heading"><h2 class="file-name" id="file-name"></h2><div class="book-type" role="group" aria-label="正文字号"><button type="button" id="book-smaller" aria-label="缩小字号">A−</button><output id="book-size" aria-label="当前字号"></output><button type="button" id="book-larger" aria-label="增大字号">A+</button></div></header>
+        <div class="book-page"><div class="reading file-reading" id="file-reading"></div><div class="reading file-reading book-measure" id="book-measure" aria-hidden="true" inert></div></div>
+        <div class="book-bottom"><div class="quick-meaning book-quick-meaning" id="book-quick-meaning" role="status" aria-atomic="true"></div>
+        <div class="book-nav" id="book-nav" aria-label="文件翻页"><button type="button" class="book-turn" id="book-prev" aria-label="上一页"><span aria-hidden="true">‹</span>上一页</button><div class="book-progress"><input type="range" id="book-progress" min="0" max="100" step="1" value="0" aria-label="阅读进度"><div class="book-nav-meta"><output id="book-position" for="book-progress">0%</output><form id="book-jump" class="book-jump" aria-label="页码跳转"><input id="book-page-number" type="text" inputmode="numeric" maxlength="8" aria-label="页码" placeholder="页码" autocomplete="off"><span aria-hidden="true">/</span><output id="book-page-total" aria-label="总页数">…</output><button type="submit">跳转</button></form><button type="button" class="book-overview-button" id="book-overview-open" aria-haspopup="dialog">总览</button></div><p class="book-index-note" id="book-index-note" role="status"></p></div><button type="button" class="book-turn" id="book-next" aria-label="下一页">下一页<span aria-hidden="true">›</span></button></div>
+        </div>
+      </article>
+      <dialog class="book-overview" id="book-overview" aria-labelledby="book-overview-title"><div class="book-overview-header"><div><h2 id="book-overview-title">文件总览</h2><p id="book-overview-count"></p></div><button type="button" class="book-overview-close" id="book-overview-close" autofocus>关闭</button></div><div class="overview-mode" role="group" aria-label="总览方式"><button type="button" id="overview-tiles" aria-pressed="true">分页预览</button><button type="button" id="overview-full" aria-pressed="false">全文</button></div><div class="book-overview-list" id="book-overview-list" aria-label="各页缩略预览" tabindex="0"><div class="book-overview-track" id="book-overview-track"><div class="book-overview-grid" id="book-overview-grid"></div></div></div><div class="book-overview-text" id="book-overview-text" aria-label="文件全文" tabindex="0" hidden></div></dialog>
+    </section>
+    <aside class="card dictionary" id="dictionary" data-open="false" aria-labelledby="dictionary-title">
+      <div class="dictionary-head"><div class="panel-meta"><h2 id="dictionary-title">单词详情</h2><button id="entry-back" type="button" class="entry-back" hidden>← 上一个词条</button><button type="button" class="close-sheet" id="close-sheet" aria-label="收起词条">×</button></div>
+        <div class="panel-title"><p id="entry-word" class="entry-word entry-focus" lang="en" tabindex="-1"></p><button type="button" class="replay" id="replay" aria-label="重播发音" title="重播发音"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></div>
+        <div class="phonetic-line" id="phonetic-line"><span class="phonetic-dialect" id="phonetic-dialect"></span><span class="entry-ipa" id="entry-ipa" lang="en"></span></div>
+        <p class="audio-notice" id="audio-notice" role="status" hidden></p>
+      </div>
+      <div class="dictionary-tabs" id="dictionary-tabs" role="tablist" aria-label="词典来源" hidden>
+        <button type="button" id="dictionary-local" role="tab" aria-controls="dictionary-body" aria-selected="true" data-dictionary-source="local">英汉释义</button>
+        <button type="button" id="dictionary-oxford" role="tab" aria-controls="dictionary-body" aria-selected="false" tabindex="-1" data-dictionary-source="oxford">牛津</button>
+        <button type="button" id="dictionary-cambridge" role="tab" aria-controls="dictionary-body" aria-selected="false" tabindex="-1" data-dictionary-source="cambridge">剑桥</button>
+      </div>
+      <div class="dictionary-body" id="dictionary-body" role="tabpanel" aria-labelledby="dictionary-title" aria-live="polite"></div>
+    </aside>
+  </div>
+  <footer class="wrap foot">
+    <div class="audio-status"><span class="dot" id="voice-dot" data-off="true" aria-hidden="true"></span><span id="voice-status" role="status">正在检查语音</span><details class="settings"><summary>补读声音</summary><div class="settings-box"><label for="voice-select" id="voice-select-label">朗读声音</label><select id="voice-select"></select><p class="tip">常用词直接播放离线发音。这里选择未收录单词使用的浏览器声音。</p></div></details></div>
+    <div class="foot-tools">
+      <button type="button" id="android-updates" class="quiet" hidden>软件更新</button>
+      <details class="background"><summary>背景音乐</summary><div class="background-box">
+        <button type="button" class="quiet file-button" id="background-pick">打开本地音频</button><input type="file" id="background-file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" hidden>
+        <p id="background-label" role="status"></p><audio id="background-track" controls playsinline preload="metadata" hidden></audio>
+        <p class="background-note">本页音乐在点读时会降低音量，读完自动恢复。其他应用的音量由浏览器和系统决定。</p>
+      </div></details>
+      <details class="help"><summary>文件格式与数据来源</summary><p>支持纯文本、CSV、网页源文件、PDF、Word（DOCX）、PPTX、Excel、OpenDocument、EPUB、RTF 和常见图片。单个文件最多 50 MB。</p><p>图片和扫描型 PDF 支持离线英文 OCR，适合清晰的印刷文字。旧版 DOC/PPT、加密文件和音视频需先转换或转写。</p><p>正文在浏览器内提取。词条释义来自普林斯顿大学 WordNet，美式音标依据 CMUdict 转写。补读时，浏览器或在线录音服务可能收到所选单词。</p><p class="links"><a href="https://www.speech.cs.cmu.edu/cgi-bin/cmudict" target="_blank" rel="noopener">CMUdict</a><a href="https://wordnet.princeton.edu/" target="_blank" rel="noopener">Princeton WordNet</a><a href="https://freedictionaryapi.com/" target="_blank" rel="noopener">补读录音接口</a><a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">备用录音接口</a><a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener">Tesseract.js</a><a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener">Kokoro 英美音</a></p><details class="licenses"><summary>授权声明与录音来源</summary><div id="audio-credits"></div><pre id="license-text"></pre></details></details>
+    </div>
+  </footer>
+  <div class="sheet-spacer" id="sheet-spacer"></div>
+</main>
+<noscript>请启用 JavaScript 后使用点读机。</noscript>
+<script src="./dianreader-data-1.js"></script>
+<script src="./dianreader-data-2.js"></script>
+<script src="./dianreader-data-3.js"></script>
+<script>
+const limitMB = 50;
+const textLimit = 5_000_000;
+const utf8 = new TextDecoder();
+const latinExt = new Set('txt text plain md markdown mdown rst log csv tsv json jsonl ndjson yaml yml toml ini cfg conf sql tex bib ipynb srt vtt ass ssa sub lrc eml mbox js mjs ts tsx jsx css py java c cpp h cs go rs sh ps1 bat rb php swift kt r dart lua'.split(' '));
+const sheetExt = new Set('xlsx xls xlsm xlsb ods fods numbers dif sylk slk'.split(' '));
+const imageExt = new Set('png jpg jpeg jfif webp bmp gif tif tiff avif pbm pgm ppm'.split(' '));
+const markupExt = new Set('html htm xhtml xml svg fb2 rss atom'.split(' '));
+
+function packedBytes(data) {
+  return Uint8Array.from(atob(data), character => character.charCodeAt(0));
+}
+
+async function packedContent(id) {
+  const encoded = document.getElementById('bundle-' + id).textContent.trim();
+  const stream = new Blob([packedBytes(encoded)]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).arrayBuffer();
+}
+
+function fileText(bytes) {
+  if (bytes[0] === 255 && bytes[1] === 254) return new TextDecoder('utf-16le').decode(bytes);
+  if (bytes[0] === 254 && bytes[1] === 255) return new TextDecoder('utf-16be').decode(bytes);
+  const snippet = bytes.subarray(0, 2048);
+  let oddZero = 0, evenZero = 0;
+  for (let i = 0; i < snippet.length; i++) {
+    if (snippet[i] === 0) { if (i % 2) oddZero++; else evenZero++; }
+  }
+  if (oddZero > snippet.length / 5 && evenZero < oddZero / 4) return new TextDecoder('utf-16le').decode(bytes);
+  if (evenZero > snippet.length / 5 && oddZero < evenZero / 4) return new TextDecoder('utf-16be').decode(bytes);
+  if (oddZero + evenZero > 0) throw new Error('这个文件不是可读取的文本。请先转换为 TXT、DOCX 或 PDF。');
+  try { return new TextDecoder('utf-8', {fatal:true}).decode(bytes); }
+  catch {
+    const decoded = new TextDecoder('gb18030').decode(bytes);
+    return /[\u3400-\u9fff]/.test(decoded) && !decoded.includes('\uFFFD') ? decoded : new TextDecoder('windows-1252').decode(bytes);
+  }
+}
+
+function xmlDoc(value) {
+  const doc = new DOMParser().parseFromString(value, 'application/xml');
+  if (doc.documentElement.localName === 'parsererror' || doc.querySelector('parsererror')) throw new Error('文件中的 XML 结构无法读取。');
+  return doc;
+}
+
+const named = (node, name) => Array.from(node.getElementsByTagNameNS('*', name));
+const localAttr = (node, name) => node ? Array.from(node.attributes).find(attribute => attribute.localName === name)?.value || '' : '';
+
+function markupText(value) {
+  const template = document.createElement('template');
+  template.innerHTML = value;
+  template.content.querySelectorAll('script,style,head,title,template,iframe,object,noscript,meta,link').forEach(node => node.remove());
+  const blocks = new Set('address article aside blockquote caption dd details div dl dt figcaption figure footer h1 h2 h3 h4 h5 h6 header hr li main nav ol p pre section summary table tr ul'.split(' '));
+  const chunks = [];
+  function walk(node, preserve = false) {
+    if (node.nodeType === Node.TEXT_NODE) { chunks.push(preserve ? node.data : node.data.replace(/\s+/g, ' ')); return; }
+    if (node.nodeType !== Node.ELEMENT_NODE && node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+    const name = node.localName;
+    if (node.hasAttribute?.('hidden')) return;
+    if (name === 'br') { chunks.push('\n'); return; }
+    if (name === 'img') { const alt = node.getAttribute('alt'); if (alt) chunks.push(alt); return; }
+    const block = blocks.has(name);
+    if (block) chunks.push('\n');
+    for (const child of node.childNodes) walk(child, preserve || name === 'pre');
+    if (block) chunks.push('\n');
+    if (name === 'td' || name === 'th') chunks.push('\t');
+  }
+  walk(template.content);
+  return chunks.join('').replace(/[ \t]+\n/g, '\n').replace(/\n[ \t]+(?=\n)/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+function rtfText(value) {
+  const skip = new Set('fonttbl colortbl stylesheet info pict object datastore themedata colorschememapping listtable listoverridetable filetbl generator xmlnstbl fldinst header footer'.split(' '));
+  const pattern = /\\([a-z]+)(-?\d+)? ?|\\'([\da-f]{2})|\\([^\r\n])|([{}])|([^\\{}\r\n]+)/gi;
+  const stack = [];
+  const chunks = [];
+  let state = {hidden:false, uc:1};
+  let fallback = 0;
+  let decoder = new TextDecoder('windows-1252');
+  let byteRun = [];
+  function flush() { if (byteRun.length) { chunks.push(decoder.decode(Uint8Array.from(byteRun))); byteRun = []; } }
+  function push(content) {
+    flush();
+    if (state.hidden) return;
+    if (fallback) { const used = Math.min(fallback, content.length); fallback -= used; content = content.slice(used); }
+    chunks.push(content);
+  }
+  for (const token of value.matchAll(pattern)) {
+    const [, key, arg, hex, symbol, brace, plain] = token;
+    if (!hex) flush();
+    if (brace === '{') { stack.push(state); state = {...state}; }
+    else if (brace === '}') { state = stack.pop() || state; fallback = 0; }
+    else if (key) {
+      const command = key.toLowerCase();
+      if (skip.has(command)) state.hidden = true;
+      if (state.hidden) continue;
+      if (command === 'ansicpg') {
+        try { decoder = new TextDecoder(({936:'gb18030',932:'shift_jis',950:'big5',65001:'utf-8'})[arg] || 'windows-' + arg); } catch { /* retain previous encoding */ }
+      } else if (command === 'uc') state.uc = Math.min(16, Math.max(0, Number(arg) || 0));
+      else if (command === 'u') { chunks.push(String.fromCharCode(Number(arg) & 65535)); fallback = state.uc; }
+      else if (command === 'par' || command === 'line') push('\n');
+      else if (command === 'tab' || command === 'cell') push('\t');
+      else if (command in rtfPunctuation) push(rtfPunctuation[command]);
+    } else if (hex && !state.hidden) { if (fallback) fallback--; else byteRun.push(parseInt(hex,16)); }
+    else if (symbol === '*') state.hidden = true;
+    else if (symbol && '\\{}~_-'.includes(symbol)) push(({ '~':' ', '_':'‑', '-':'' })[symbol] ?? symbol);
+    else if (plain) push(plain);
+  }
+  flush();
+  return chunks.join('');
+}
+
+const rtfPunctuation = {emdash:'—',endash:'–',bullet:'•',lquote:'‘',rquote:'’',ldblquote:'“',rdblquote:'”'};
+
+async function limitedInflate(source, size) {
+  const reader = new Blob([source]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+  const output = new Uint8Array(size);
+  let offset = 0;
+  try {
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      if (offset + value.length > size) throw new Error('压缩文件中的内容长度异常。');
+      output.set(value, offset);
+      offset += value.length;
+    }
+    if (offset !== size) throw new Error('压缩文件不完整。');
+    return output;
+  } finally { await reader.cancel().catch(() => {}); }
+}
+
+function openZip(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const u16 = at => view.getUint16(at, true);
+  const u32 = at => view.getUint32(at, true);
+  let end = bytes.length - 22;
+  for (; end >= Math.max(0, bytes.length-65557); end--) if (u32(end) === 0x06054b50 && end + 22 + u16(end+20) === bytes.length) break;
+  if (end < Math.max(0, bytes.length-65557)) throw new Error('未找到可读取的文档目录。');
+  const count = u16(end+10);
+  let index = u32(end+16);
+  const entries = new Map();
+  if (count === 65535 || u16(end+4) !== 0) throw new Error('暂不支持分卷或 ZIP64 文档。');
+  for (let i=0; i<count; i++) {
+    if (index+46 > end || u32(index) !== 0x02014b50) throw new Error('文档目录已损坏。');
+    const nameSize=u16(index+28), extraSize=u16(index+30), commentSize=u16(index+32);
+    const next = index+46+nameSize+extraSize+commentSize;
+    if (next > end) throw new Error('文档目录长度异常。');
+    const name = utf8.decode(bytes.subarray(index+46,index+46+nameSize));
+    entries.set(name, {flags:u16(index+8),method:u16(index+10),compressed:u32(index+20),size:u32(index+24),offset:u32(index+42)});
+    index=next;
+  }
+  let expanded = 0;
+  const read = async name => {
+    const e = entries.get(name);
+    if (!e) return '';
+    if ((e.flags & 1) !== 0) throw new Error('文件已加密，请先另存为无密码版本。');
+    if (e.size > 60*1024*1024 || (expanded += e.size) > 120*1024*1024) throw new Error('文档解压后的内容过大，请拆分后再导入。');
+    if (e.offset + 30 > end || u32(e.offset) !== 0x04034b50) throw new Error('文档内容已损坏。');
+    const start = e.offset+30+u16(e.offset+26)+u16(e.offset+28);
+    if (start+e.compressed > end) throw new Error('文档内容不完整。');
+    const payload = bytes.subarray(start,start+e.compressed);
+    if (e.method === 0 && e.size === e.compressed) return fileText(payload);
+    if (e.method === 8) return fileText(await limitedInflate(payload,e.size));
+    throw new Error('这个压缩格式暂不支持，请将文档重新另存后导入。');
+  };
+  return {entries,read};
+}
+
+function officeParagraphs(doc, kind) {
+  const namespaces = {
+    word:['http://schemas.openxmlformats.org/wordprocessingml/2006/main','http://purl.oclc.org/ooxml/wordprocessingml/main'],
+    slides:['http://schemas.openxmlformats.org/drawingml/2006/main','http://purl.oclc.org/ooxml/drawingml/main']
+  };
+  const allowed = namespaces[kind];
+  return named(doc,'p').filter(p => allowed.includes(p.namespaceURI)).map(p => {
+    const output = [];
+    const nodes = p.getElementsByTagName('*');
+    for (const child of nodes) {
+      if (!allowed.includes(child.namespaceURI)) continue;
+      let parent=child.parentElement;
+      while (parent && parent !== p && parent.localName !== 'del') parent=parent.parentElement;
+      if (parent?.localName === 'del') continue;
+      if (child.localName === 't') output.push(child.textContent);
+      if (child.localName === 'tab') output.push('\t');
+      if (child.localName === 'br' || child.localName === 'cr') output.push('\n');
+      if (child.localName === 'noBreakHyphen') output.push('‑');
+    }
+    return output.join('');
+  }).join('\n');
+}
+
+function opendocText(doc) {
+  const textNS = 'urn:oasis:names:tc:opendocument:xmlns:text:1.0';
+  function read(node) {
+    if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+    if (node.namespaceURI === textNS) {
+      if (node.localName === 's') return ' '.repeat(Math.max(1,Math.min(1000,Number(localAttr(node,'c')) || 1)));
+      if (node.localName === 'line-break') return '\n';
+      if (node.localName === 'tab') return '\t';
+    }
+    return Array.from(node.childNodes,read).join('');
+  }
+  const ps = [...doc.querySelectorAll('*')].filter(element => element.namespaceURI === textNS && ['p','h'].includes(element.localName));
+  return ps.map(read).join('\n');
+}
+
+function packagePath(parent, child) {
+  try {
+    const url = new URL(child, 'https://package.invalid/' + parent);
+    return url.origin === 'https://package.invalid' ? decodeURIComponent(url.pathname.slice(1)) : '';
+  } catch { return ''; }
+}
+
+async function epubText(zip) {
+  const files = Array.from(zip.entries.keys());
+  const container = await zip.read('META-INF/container.xml');
+  const opfPath = (container && localAttr(named(xmlDoc(container),'rootfile')[0], 'full-path')) || files.find(name => /\.opf$/i.test(name));
+  const ordered = [];
+  if (opfPath) {
+    const opf = xmlDoc(await zip.read(opfPath));
+    const manifest = new Map(named(opf,'item').map(item => [localAttr(item,'id'),packagePath(opfPath,localAttr(item,'href'))]));
+    for (const ref of named(opf,'itemref')) { const name=manifest.get(localAttr(ref,'idref')); if (zip.entries.has(name)) ordered.push(name); }
+  }
+  const pages = ordered.length ? Array.from(new Set(ordered)) : files.filter(name => /\.(?:xhtml|html|htm)$/i.test(name));
+  const content=[];
+  for (const path of pages) content.push(markupText(await zip.read(path)));
+  return content.filter(Boolean).join('\n\n');
+}
+
+let xlsxJob, pdfJob, ocrScript;
+function loadClassic(asset, globalName, errorText) {
+  return packedContent(asset).then(bytes => new Promise((resolve,reject) => {
+    const url = URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}));
+    const script = document.createElement('script');
+    const finish = () => { URL.revokeObjectURL(url); script.remove(); };
+    script.onload = () => { finish(); window[globalName] ? resolve(window[globalName]) : reject(new Error(errorText)); };
+    script.onerror = () => { finish(); reject(new Error(errorText)); };
+    script.src = url;
+    document.head.append(script);
+  }));
+}
+
+function loadSheetJS() {
+  if (!xlsxJob) xlsxJob = loadClassic('xlsx','XLSX','表格读取组件未能启动。').catch(error => { xlsxJob = null; throw error; });
+  return xlsxJob;
+}
+
+async function sheetText(bytes) {
+  const xlsx = await loadSheetJS();
+  const workbook = xlsx.read(bytes, {type:'array',cellText:true,dense:true});
+  return workbook.SheetNames.map(name => {
+    const sheet = workbook.Sheets[name];
+    if (!sheet) return name;
+    return [name, xlsx.utils.sheet_to_csv(sheet,{FS:'\t',RS:'\n',blankrows:false,strip:true})].filter(Boolean).join('\n');
+  }).join('\n\n');
+}
+
+function loadPdf() {
+  if (!pdfJob) pdfJob = (async () => {
+    const [main,worker] = await Promise.all([packedContent('pdf'),packedContent('pdf-worker')]);
+    const mainUrl = URL.createObjectURL(new Blob([main],{type:'text/javascript'}));
+    const workerUrl = URL.createObjectURL(new Blob([worker],{type:'text/javascript'}));
+    try {
+      const library = await import(mainUrl);
+      // PDF.js creates a worker for each import and can fall back to the main thread.
+      library.GlobalWorkerOptions.workerSrc = workerUrl;
+      return library;
+    } catch(error) { URL.revokeObjectURL(workerUrl); throw error; }
+    finally { URL.revokeObjectURL(mainUrl); }
+  })().catch(error => { pdfJob = null; throw error; });
+  return pdfJob;
+}
+
+function installOcr() {
+  if (!ocrScript) ocrScript = Promise.all([
+    loadClassic('ocr','Tesseract','浏览器无法加载英文识别组件。'),packedContent('ocr-worker'),packedContent('ocr-core')
+  ]).then(([library,worker,core]) => ({
+    library,
+    // Put the core and its worker in one blob so file-origin workers never import a second blob.
+    worker:URL.createObjectURL(new Blob([core,'\n;\n',worker],{type:'text/javascript'})),
+    model:packedBytes(document.getElementById('bundle-ocr-eng').textContent.trim())
+  })).catch(error => { ocrScript=null; throw error; });
+  return ocrScript;
+}
+
+async function startOcr(report) {
+  const ocr = await installOcr();
+  let timer;
+  let accepted = true;
+  const startup = ocr.library.createWorker([{code:'eng',data:ocr.model}],1,{
+    workerPath:ocr.worker,
+    workerBlobURL:false,
+    cacheMethod:'none',
+    logger:message => { if (message.status === 'recognizing text') report(Math.round(message.progress*100)); }
+  }).then(worker => { if (!accepted) return worker.terminate(); return worker; });
+  try {
+    return await Promise.race([startup,new Promise((_,reject) => { timer=setTimeout(() => { accepted=false; reject(new Error('OCR 组件启动超时，请重新打开网页后重试。')); },25000); })]);
+  } finally { clearTimeout(timer); }
+}
+
+async function recognizeText(worker, input, signal) {
+  signal.throwIfAborted();
+  let timer, abort;
+  try {
+    const stop = new Promise((_,reject) => {
+      abort=()=>reject(signal.reason);
+      signal.addEventListener('abort',abort,{once:true});
+      timer=setTimeout(()=>reject(new Error('这张图片识别超时，请用更小的清晰图片重试。')),90000);
+    });
+    return (await Promise.race([worker.recognize(input),stop])).data.text;
+  } finally { clearTimeout(timer); signal.removeEventListener('abort',abort); }
+}
+
+function pdfPageText(items) {
+  const content = [];
+  let previous;
+  for (const item of items) {
+    if (typeof item.str !== 'string') continue;
+    if (previous && !previous.hasEOL && !/\s$/.test(previous.str) && !/^\s/.test(item.str)) {
+      const [, , , , x, y] = item.transform;
+      const [, , , , lastX,lastY] = previous.transform;
+      const height = Math.abs(item.height || previous.height) || 9;
+      if (Math.abs(y-lastY) > height*.57) content.push('\n');
+      else if (x-lastX-previous.width > height*.14) content.push(' ');
+    }
+    content.push(item.str);
+    if (item.hasEOL) content.push('\n');
+    previous = item;
+  }
+  return content.join('').trim();
+}
+
+async function pdfText(bytes,progress,signal) {
+  const pdf = await loadPdf();
+  signal.throwIfAborted();
+  const task = pdf.getDocument({data:bytes, isEvalSupported:false, disableFontFace:true, useSystemFonts:true});
+  const abort = () => { task.destroy().catch(() => {}); };
+  signal.addEventListener('abort',abort,{once:true});
+  const output=[];
+  let worker, ocrFailure, skipped=0, current=1, characters=0;
+  try {
+    const doc = await task.promise;
+    for (;current<=doc.numPages;current++) {
+      signal.throwIfAborted();
+      progress(`正在读取 PDF 第 ${current} / ${doc.numPages} 页`);
+      const page = await doc.getPage(current);
+      let text = pdfPageText((await page.getTextContent()).items);
+      if (!/[a-z]{2}/i.test(text) || text.length < 30) {
+        const ops = (await page.getOperatorList()).fnArray;
+        const imageOps = [pdf.OPS.paintImageXObject,pdf.OPS.paintInlineImageXObject,pdf.OPS.paintImageMaskXObject];
+        if (ops.some(op => imageOps.includes(op)) || (!text && ops.includes(pdf.OPS.constructPath))) {
+          try {
+            if (ocrFailure && !worker) throw ocrFailure;
+            if (!worker) {
+              progress('正在启动离线英文 OCR…');
+              worker = await startOcr(percent => progress(`正在识别 PDF 第 ${current} / ${doc.numPages} 页 · ${percent}%`));
+            }
+            signal.throwIfAborted();
+            const unit=page.getViewport({scale:1});
+            const view=page.getViewport({scale:Math.min(2.35,2500/Math.max(unit.width,unit.height))});
+            const canvas=document.createElement('canvas');
+            canvas.width=Math.ceil(view.width); canvas.height=Math.ceil(view.height);
+            await page.render({canvasContext:canvas.getContext('2d'),viewport:view}).promise;
+            const ocr=(await recognizeText(worker,canvas,signal)).trim();
+            const words=value=>value.toLowerCase().match(/[a-z]+/g)?.join(' ') || '';
+            if (ocr && !text) text=ocr;
+            else if (words(ocr) && !words(text).includes(words(ocr))) {
+              if (words(text) && words(ocr).includes(words(text)) && !/[^\x00-\x7f]/.test(text)) text=ocr;
+              else text += '\n' + ocr;
+            }
+            canvas.width=canvas.height=0;
+          } catch(error) { if (signal.aborted) throw signal.reason; ocrFailure=error; skipped++; }
+        }
+      }
+      page.cleanup();
+      if (text) { characters+=text.length; if (characters>textLimit) throw new Error('提取文本过长，请将 PDF 拆分后再导入。'); output.push(text); }
+    }
+    if (ocrFailure && !output.some(text => /[a-z]+/i.test(text))) throw new Error('PDF 的扫描页无法完成识别，请尝试导入清晰的截图。');
+    return {text:output.join('\n\n'),note:skipped ? `有 ${skipped} 个扫描页未能识别` : ''};
+  } catch(error) {
+    if (error.name === 'PasswordException') throw new Error('PDF 需要密码，请先另存为无密码版本。');
+    throw error;
+  } finally {
+    signal.removeEventListener('abort',abort);
+    await worker?.terminate().catch(() => {});
+    await task.destroy().catch(() => {});
+  }
+}
+
+async function extractFile(file, progress, signal) {
+  if (file.size > limitMB*1024*1024) throw new Error(`文件超过 ${limitMB} MB，请拆分后再导入。`);
+  const ext= file.name.toLowerCase().split('.').pop();
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  signal.throwIfAborted();
+  const initial = utf8.decode(bytes.subarray(0,1024));
+  if (ext === 'pdf' || /%PDF-\d/.test(initial)) return pdfText(bytes,progress,signal);
+  if (imageExt.has(ext) || (file.type.startsWith('image/') && ext!=='svg')) {
+    progress('正在启动离线英文 OCR…');
+    const worker = await startOcr(percent => progress(`正在识别图片 · ${percent}%`));
+    try { return {text:await recognizeText(worker,file,signal)}; }
+    finally { await worker.terminate().catch(() => {}); }
+  }
+  if (sheetExt.has(ext)) return {text:await sheetText(bytes)};
+  if (bytes[0]===0x50 && bytes[1]===0x4b && bytes[2]===0x03 && bytes[3]===0x04) {
+    const zip = openZip(bytes);
+    const keys = Array.from(zip.entries.keys());
+    if (zip.entries.has('word/document.xml')) {
+      const partPaths = ['word/document.xml', ...keys.filter(name => /^word\/(?:footnotes|endnotes|header\d+|footer\d+)\.xml$/.test(name))];
+      const parts=[];
+      for (const name of partPaths) { signal.throwIfAborted(); parts.push(officeParagraphs(xmlDoc(await zip.read(name)),'word')); }
+      return {text:parts.filter(Boolean).join('\n\n')};
+    }
+    if (zip.entries.has('ppt/presentation.xml')) {
+      const presentation = xmlDoc(await zip.read('ppt/presentation.xml'));
+      const rels = await zip.read('ppt/_rels/presentation.xml.rels');
+      const relationships = new Map(rels ? named(xmlDoc(rels),'Relationship').map(node => [node.getAttribute('Id'),packagePath('ppt/presentation.xml',node.getAttribute('Target'))]) : []);
+      const order = named(presentation,'sldId').map(node => {
+        const rel = Array.from(node.attributes).find(attr => attr.localName === 'id' && attr.namespaceURI);
+        return rel && relationships.get(rel.value);
+      }).filter(name => zip.entries.has(name));
+      const slides = order.length ? order : keys.filter(name => /^ppt\/slides\/slide\d+\.xml$/.test(name)).sort((a,b) => a.localeCompare(b,'en',{numeric:true}));
+      const output=[];
+      for (const slide of slides) { signal.throwIfAborted(); output.push(officeParagraphs(xmlDoc(await zip.read(slide)),'slides')); }
+      return {text:output.filter(Boolean).join('\n\n')};
+    }
+    if (keys.some(name => /^xl\/workbook\.(xml|bin)$/.test(name))) return {text:await sheetText(bytes)};
+    if (zip.entries.has('content.xml')) return {text:opendocText(xmlDoc(await zip.read('content.xml')))};
+    if (ext==='epub' || zip.entries.has('META-INF/container.xml')) return {text:await epubText(zip)};
+    throw new Error('这个压缩包没有可识别的文档结构，请先解压再导入其中的文件。');
+  }
+  if (['doc','ppt'].includes(ext) || (bytes[0]===0xd0 && bytes[1]===0xcf && bytes[2]===0x11)) throw new Error('旧版 Office 或加密文件，请先另存为 DOCX、PPTX 或无密码 PDF。');
+  if (['fodp','fodt'].includes(ext)) return {text:opendocText(xmlDoc(fileText(bytes)))};
+  if (ext==='rtf' || /^\s*{\\rtf/.test(initial)) return {text:rtfText(fileText(bytes))};
+  if (markupExt.has(ext) || /^\s*(?:<!doctype html|<html[\s>])/i.test(initial)) return {text:markupText(fileText(bytes))};
+  if (!latinExt.has(ext) && !file.type.startsWith('text/')) {
+    const control=bytes.subarray(0,4096).filter(byte => byte<32 && ![9,10,12,13].includes(byte)).length;
+    if (control || /^(audio|video|image)\//.test(file.type)) throw new Error('暂时无法读取这种文件，请先转为可提取文字的文件、图片或纯文本。');
+  }
+  return {text:fileText(bytes)};
+}
+
+const byId = id => document.getElementById(id);
+const source = byId('source');
+const reading = byId('reading');
+const fileReading = byId('file-reading');
+const dictionaryBody = byId('dictionary-body');
+const accentButtons = [...document.querySelectorAll('[data-accent]')];
+const voiceSelect = byId('voice-select');
+const replay = byId('replay');
+const audio = new Audio();
+audio.preload = 'auto';
+const synth = window.speechSynthesis;
+const androidReader = window.DianReaderAndroid;
+let androidSpeech = null;
+let sharedFile = null;
+const voiceLocales = {'en-GB':'英音','en-US':'美音'};
+const compactReader = matchMedia('(max-width:670px), (hover:none) and (pointer:coarse) and (max-height:600px) and (max-width:1000px)');
+const wordPattern = /(?:[A-Z]\.){2,}(?:[A-Z](?![a-z]))?|[\p{Script=Latin}][\p{Script=Latin}\p{M}\d]*(?:['’ʼ‐‑-][\p{Script=Latin}\d][\p{Script=Latin}\p{M}\d]*)*/gu;
+const demonstration = 'Water has a voice. Listen closely and let curiosity lead the way.\n\n每天读一点英文。 Every word can take you somewhere new.';
+function preference(key,value) {
+  try {
+    const storageKey='tap-reader:'+key;
+    if (value === undefined) return localStorage.getItem(storageKey);
+    localStorage.setItem(storageKey,value);
+  } catch { return null; }
+}
+
+const state = {
+  accent:preference('accent') === 'en-GB' ? 'en-GB' : 'en-US', voices:[], glossary:{},
+  text:null, pages:[], page:0, selected:null, activeWord:null, speech:null,
+  view:'text', viewScroll:{text:0,file:0}, entryHistory:[], dictionarySource:'local', chinese:{},
+  playId:0, playing:false, fileRun:null, lookup:new Map(), recordAudio:new Map()
+};
+const recordingCredits = JSON.parse(byId('bundle-recording-credits').textContent);
+const offlineRecordings = new Map(recordingCredits.map(entry => [entry.word + ':' + entry.accent,entry]));
+const RealAudioContext = window.AudioContext || window.webkitAudioContext;
+const BufferAudioContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+const fastCatalog = JSON.parse(byId('bundle-fast-index')?.textContent || '{}');
+const fastCount = Object.keys(fastCatalog).length;
+const playsOgg = Boolean(audio.canPlayType('audio/ogg; codecs="vorbis"'));
+const preparedClips = new Map();
+const track = byId('background-track');
+const musicLevel = 0.32;
+let outputContext, decodeContext, trackGain, trackUrl, activeBuffer, originalTrackVolume, audioPlaying = false;
+let decodeGeneration = 0;
+
+function setAudioSessionType(type) {
+  try { if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type; }
+  catch { /* Browser or platform may have no audio session routing. */ }
+}
+
+function setMusicMix(ducked) {
+  if (trackGain && outputContext) {
+    const now = outputContext.currentTime;
+    const gain = trackGain.gain;
+    if (gain.cancelAndHoldAtTime) gain.cancelAndHoldAtTime(now);
+    else { const level = gain.value; gain.cancelScheduledValues(now); gain.setValueAtTime(level,now); }
+    gain.setTargetAtTime(ducked ? musicLevel : 1, now, ducked ? .012 : .05);
+  } else if (!track.hidden) {
+    if (ducked && originalTrackVolume===undefined) {
+      originalTrackVolume=track.volume;
+      track.volume=originalTrackVolume*musicLevel;
+    } else if (!ducked && originalTrackVolume!==undefined) {
+      track.volume=originalTrackVolume;
+      originalTrackVolume=undefined;
+    }
+  }
+}
+
+function setAudioPlaying(playing) {
+  if (audioPlaying !== playing) {
+    audioPlaying = playing;
+    setAudioSessionType(playing ? 'transient' : 'ambient');
+    setMusicMix(playing);
+  }
+  setSpeaking(playing);
+}
+
+function audioOutput() {
+  if (!RealAudioContext) return null;
+  if (!outputContext) {
+    try { outputContext = new RealAudioContext({latencyHint:'interactive'}); }
+    catch { return null; }
+  }
+  return outputContext;
+}
+
+function startAudioOutput(context) {
+  return context.state === 'running' ? Promise.resolve() : context.resume();
+}
+
+function findLocalClip(key, accent) {
+  const real = offlineRecordings.get(key+':'+accent);
+  const entry = Object.hasOwn(fastCatalog,key) && fastCatalog[key];
+  if (real && (playsOgg || !entry)) return {id:real.asset,element:'bundle-'+real.asset,mime:'audio/ogg'};
+  if (!entry) return null;
+  const [group,usStart,usLength,gbStart,gbLength] = entry;
+  const isUS = accent === 'en-US';
+  return {id:key+':'+accent,element:`bundle-fast-${group}-${isUS?'us':'gb'}`,mime:'audio/mpeg',
+    start:isUS?usStart:gbStart,length:isUS?usLength:gbLength};
+}
+
+function clipBase64(clip) {
+  const value = byId(clip.element)?.textContent || '';
+  return clip.length ? value.slice(clip.start,clip.start+clip.length) : value.trim();
+}
+
+function clipTiming(buffer) {
+  const signal = buffer.getChannelData(0);
+  const step = Math.max(1,Math.round(buffer.sampleRate*.006));
+  const silence = .0035;
+  let first = 0;
+  let last = signal.length;
+  while (first+step<last && signal.subarray(first,first+step).every(sample=>Math.abs(sample)<silence)) first+=step;
+  while (last-step>first && signal.subarray(last-step,last).every(sample=>Math.abs(sample)<silence)) last-=step;
+  const offset = Math.max(0,first/buffer.sampleRate-.012);
+  return {buffer,offset,duration:Math.max(.04,Math.min(buffer.duration,last/buffer.sampleRate+.035)-offset)};
+}
+
+function decodeAudioBytes(bytes) {
+  if (BufferAudioContext) decodeContext ||= new BufferAudioContext(1,1,24000);
+  const context = decodeContext || audioOutput();
+  if (!context) return Promise.reject(new Error('Web Audio unavailable'));
+  return context.decodeAudioData(bytes).then(clipTiming);
+}
+
+function prepareClip(clip) {
+  if (!clip || !BufferAudioContext) return null;
+  const known=preparedClips.get(clip.id);
+  if (known) return known;
+  const record={value:null,promise:null};
+  if (preparedClips.size>=96) preparedClips.delete(preparedClips.keys().next().value);
+  preparedClips.set(clip.id,record);
+  record.promise=Promise.resolve().then(()=>{
+    const encoded = clipBase64(clip);
+    if (!encoded) throw new Error('Missing clip');
+    return decodeAudioBytes(packedBytes(encoded).buffer);
+  }).then(value=>(record.value=value)).catch(()=>null);
+  return record;
+}
+
+function playBuffer(value, id) {
+  if (!value || id !== state.playId || !outputContext || outputContext.state !== 'running') return false;
+  const context=outputContext;
+  const sourceNode=context.createBufferSource();
+  const gain=context.createGain();
+  const now=context.currentTime;
+  sourceNode.buffer=value.buffer;
+  gain.gain.setValueAtTime(0,now);
+  gain.gain.linearRampToValueAtTime(1,now+.005);
+  sourceNode.connect(gain).connect(context.destination);
+  activeBuffer={sourceNode,gain};
+  sourceNode.onended=()=>{
+    sourceNode.disconnect(); gain.disconnect();
+    if (id !== state.playId || activeBuffer?.sourceNode !== sourceNode) return;
+    activeBuffer=null;
+    setAudioPlaying(false);
+  };
+  setAudioPlaying(true);
+  sourceNode.start(now,value.offset,value.duration);
+  return true;
+}
+
+function stopBuffer() {
+  if (!activeBuffer || !outputContext) return;
+  const {sourceNode,gain}=activeBuffer;
+  const now=outputContext.currentTime;
+  gain.gain.cancelScheduledValues(now);
+  gain.gain.setTargetAtTime(0,now,.002);
+  sourceNode.stop(now+.009);
+  activeBuffer=null;
+}
+
+function playLocalClip(clip,id,failure) {
+  const context=audioOutput();
+  const prepared=prepareClip(clip);
+  const media=()=>{ if (id === state.playId) directAudio(`data:${clip.mime};base64,${clipBase64(clip)}`,id,failure); };
+  if (!context || !prepared) { media(); return; }
+  if (prepared.value && context.state==='running' && playBuffer(prepared.value,id)) return;
+  Promise.all([startAudioOutput(context),prepared.promise]).then(([,value])=>{
+    if (id===state.playId && !playBuffer(value,id)) media();
+  }).catch(media);
+}
+
+function warmVisibleWords() {
+  const generation=++decodeGeneration;
+  const surface=state.view==='file' ? fileReading : reading;
+  const words=Array.from(surface.querySelectorAll('.word')).slice(0,28).map(button=>wordKey(button.dataset.word));
+  const targets=[...new Set([...words,'water','hello','listen','curiosity'])];
+  const accent=state.accent;
+  const run=()=>{
+    if (generation!==decodeGeneration || !targets.length) return;
+    for (const key of targets.splice(0,3)) void prepareClip(findLocalClip(key,accent));
+    if (targets.length) {
+      if (window.requestIdleCallback) requestIdleCallback(run,{timeout:160});
+      else setTimeout(run,28);
+    }
+  };
+  if (window.requestIdleCallback) requestIdleCallback(run,{timeout:130});
+  else setTimeout(run,30);
+}
+
+function setupBackgroundMusic() {
+  const musicFile=byId('background-file');
+  const musicLabel=byId('background-label');
+  const getMusicOutput=()=>{
+    const context=audioOutput();
+    if (!context) return Promise.resolve();
+    if (!trackGain) {
+      try {
+        const source=context.createMediaElementSource(track);
+        trackGain=context.createGain();
+        trackGain.gain.value=audioPlaying ? musicLevel : 1;
+        source.connect(trackGain).connect(context.destination);
+      } catch { /* Audio element volume still works on desktop browsers. */ }
+    }
+    return startAudioOutput(context);
+  };
+  byId('background-pick').addEventListener('click',()=>{
+    musicFile.click();
+    void getMusicOutput().catch(()=>{});
+  });
+  musicFile.addEventListener('change',()=>{
+    const file=musicFile.files[0];
+    musicFile.value='';
+    if (!file) return;
+    const old=trackUrl;
+    trackUrl=URL.createObjectURL(file);
+    track.src=trackUrl;
+    if (old) URL.revokeObjectURL(old);
+    track.hidden=false;
+    musicLabel.textContent=file.name;
+    void getMusicOutput().catch(()=>{});
+    void track.play().catch(()=>{});
+  });
+  track.addEventListener('play',()=>{ void getMusicOutput().catch(()=>{}); setMusicMix(audioPlaying); });
+  track.addEventListener('error',()=>{ if (trackUrl) musicLabel.textContent='音频打开失败，可换用浏览器支持的 MP3、WAV 或其他音频。'; });
+  setAudioSessionType('ambient');
+}
+
+function node(tag, className, content) {
+  const element=document.createElement(tag);
+  if (className) element.className=className;
+  if (content !== undefined) element.textContent=content;
+  return element;
+}
+
+function wordKey(word) {
+  return word.toLocaleLowerCase('en').normalize('NFC').replace(/[’ʼ]/g,"'").replace(/[‐‑]/g,'-').replace(/\.$/,'');
+}
+
+function unique(values) { return Array.from(new Set(values.filter(value => typeof value === 'string' && value.trim()))); }
+const clean = value => String(value || '').replace(/\s+/g,' ').trim();
+
+function voiceScore(voice) {
+  return (/natural|neural|premium|enhanced/i.test(voice.name) ? 120 : 0) + (/google/i.test(voice.name) ? 78 : 0) +
+    (voice.localService ? 34 : 0) + (/microsoft|samantha|daniel|serena/i.test(voice.name) ? 12 : 0) + (voice.default ? 5 : 0) - (/multilingual/i.test(voice.name) ? 8 : 0);
+}
+
+function exactVoices(accent = state.accent) {
+  return state.voices.filter(voice => voice.lang.replaceAll('_','-').toLowerCase() === accent.toLowerCase()).sort((a,b) => voiceScore(b) - voiceScore(a));
+}
+
+function chosenVoice(accent = state.accent) {
+  const voices = exactVoices(accent);
+  const manual = voices.find(voice => voice.voiceURI === preference('voice:'+accent));
+  return {voice:manual || voices[0], manual:Boolean(manual), local:voices.find(voice => voice.localService)};
+}
+
+function updateVoices() {
+  state.voices = synth?.getVoices() || [];
+  const voices = exactVoices();
+  const {voice,manual} = chosenVoice();
+  voiceSelect.replaceChildren(new Option('自动选择', ''));
+  for (const item of voices) voiceSelect.append(new Option(item.name+(item.localService?' · 本地':''), item.voiceURI));
+  voiceSelect.value = manual ? voice.voiceURI : '';
+  voiceSelect.disabled = !voices.length;
+  byId('voice-select-label').textContent = `${voiceLocales[state.accent]}补读声音`;
+  byId('voice-dot').dataset.off = String(!fastCount && !voice);
+  byId('voice-status').textContent = fastCount ? `${voiceLocales[state.accent]}离线快读已就绪` : voice ? `${voiceLocales[state.accent]}声音已就绪` : `${voiceLocales[state.accent]}浏览器补读声音未检测到`;
+  byId('voice-status').title = fastCount ? `${new Intl.NumberFormat('zh-CN').format(fastCount)} 个词形支持离线发音` : voice?.name || '';
+}
+
+function updateAccent() {
+  for (const button of accentButtons) button.setAttribute('aria-pressed', String(button.dataset.accent===state.accent));
+  updateVoices();
+  renderPhonetic();
+  warmVisibleWords();
+}
+
+function showNotice(message = '') {
+  const notice = byId('audio-notice');
+  notice.textContent = message;
+  notice.hidden = !message;
+}
+
+function setSpeaking(value) {
+  state.playing = value;
+  replay.dataset.speaking = String(value);
+  if (state.activeWord) state.activeWord.dataset.speaking = String(value && wordKey(state.activeWord.dataset.word)===state.selected?.key);
+}
+
+function stopSpeech() {
+  state.playId++;
+  if (androidSpeech) {
+    clearTimeout(androidSpeech.timer);
+    androidSpeech = null;
+    androidReader.stopWord();
+  }
+  if (state.speech) {
+    const {utterance,timer} = state.speech;
+    clearTimeout(timer);
+    utterance.onend = utterance.onerror = utterance.onstart = null;
+    synth.cancel();
+    state.speech = null;
+  }
+  stopBuffer();
+  audio.onended = audio.onerror = audio.onplaying = null;
+  audio.pause();
+  setAudioPlaying(false);
+}
+
+function directAudio(url, id, failure) {
+  const failed = () => { if (id === state.playId) failure(); };
+  audio.onerror = null;
+  audio.onplaying = () => { if (id===state.playId) setAudioPlaying(true); };
+  audio.onended = () => { if (id===state.playId) setAudioPlaying(false); };
+  if (audio.src !== url) audio.src = url;
+  else audio.currentTime = 0;
+  audio.play().catch(failed);
+}
+
+function cachedOnline(key,accent) {
+  return state.recordAudio.get(key+':'+accent);
+}
+
+function primeAudio(key, dialect, recording) {
+  const id = key+':'+dialect;
+  if (!recording?.url || state.recordAudio.has(id)) return;
+  if (state.recordAudio.size >= 36) state.recordAudio.delete(state.recordAudio.keys().next().value);
+  const pending={url:recording.url,value:null};
+  state.recordAudio.set(id,pending);
+  if (BufferAudioContext) {
+    void fetch(recording.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(3800)})
+      .then(response => response.ok ? response.arrayBuffer() : null)
+      .then(buffer => buffer?.byteLength ? decodeAudioBytes(buffer) : null)
+      .then(value => { pending.value=value; }).catch(()=>{});
+  }
+}
+
+async function fallbackRecording(key, accent, id) {
+  if (id !== state.playId) return;
+  showNotice(`正在寻找${voiceLocales[accent]}录音…`);
+  const data = await ensureAudio(key);
+  if (id !== state.playId) return;
+  const clip = data?.remote?.audio?.[accent] || data?.legacy?.audio?.[accent];
+  if (clip?.url) {
+    primeAudio(key,accent,clip);
+    showNotice();
+    directAudio(clip.url,id,() => {
+      setAudioPlaying(false);
+      showNotice(`这段${voiceLocales[accent]}录音未能播放。请在系统中安装对应英语语音，或打开下方词典。`);
+    });
+  } else {
+    setAudioPlaying(false);
+    showNotice(`未找到${voiceLocales[accent]}录音。可在系统中安装对应的英语语音后重新打开网页。`);
+  }
+}
+
+function speakWord(raw) {
+  const word = clean(raw).replace(/[’ʼ]/g,"'").replace(/[‐‑]/g,'-').slice(0,180);
+  if (!word) return;
+  const key=wordKey(word), accent=state.accent;
+  stopSpeech();
+  showNotice();
+  const id=state.playId;
+  const {voice,manual,local}=chosenVoice(accent);
+  const offline=findLocalClip(key,accent);
+  const online=cachedOnline(key,accent);
+  const fallback=() => { void fallbackRecording(key,accent,id); };
+  setSpeaking(true);
+
+  function useVoice(preferred, alternate, systemTried = false) {
+    if (id !== state.playId) return;
+    if (androidReader && !manual && !systemTried) {
+      const timer = setTimeout(() => finishAndroidSpeech(String(id), 'timeout'), 3400);
+      androidSpeech = {id:String(id),timer,retry:() => useVoice(preferred,alternate,true)};
+      androidReader.speakWord(word,accent,String(id));
+      return;
+    }
+    if (!synth || !window.SpeechSynthesisUtterance || (state.voices.length && !preferred)) { fallback(); return; }
+    const utterance = new SpeechSynthesisUtterance(word);
+    if (preferred) utterance.voice = preferred;
+    utterance.lang = accent;
+    utterance.rate = 0.95;
+    function failure() {
+      if (id !== state.playId || state.speech?.utterance !== utterance) return;
+      clearTimeout(state.speech.timer);
+      utterance.onend = utterance.onerror = utterance.onstart = null;
+      synth.cancel();
+      state.speech = null;
+      setAudioPlaying(false);
+      if (alternate && alternate !== preferred) useVoice(alternate, null, true);
+      else fallback();
+    }
+    const timer=setTimeout(failure,alternate && alternate !== preferred ? 1500 : 3400);
+    state.speech={utterance,timer};
+    utterance.onstart=() => { if (id===state.playId) { clearTimeout(timer); setAudioPlaying(true); } };
+    utterance.onend=() => {
+      if (id !== state.playId || state.speech?.utterance !== utterance) return;
+      clearTimeout(timer);
+      state.speech=null;
+      setAudioPlaying(false);
+    };
+    utterance.onerror=failure;
+    try { synth.speak(utterance); } catch { failure(); }
+  }
+
+  if (offline) {
+    playLocalClip(offline,id,() => useVoice(local || voice));
+  } else if (!manual && online?.value) {
+    const context=audioOutput();
+    const alternate=()=>{ if (id===state.playId) useVoice(local || voice); };
+    if (!context) alternate();
+    else if (context.state==='running') { if (!playBuffer(online.value,id)) alternate(); }
+    else startAudioOutput(context).then(()=>{ if (!playBuffer(online.value,id)) alternate(); }).catch(alternate);
+  } else useVoice(manual ? voice : local || voice,manual ? null : voice);
+}
+
+function finishAndroidSpeech(id, phase) {
+  if (androidSpeech?.id !== id) return;
+  const {timer,retry}=androidSpeech;
+  clearTimeout(timer);
+  if (phase==='start') { setAudioPlaying(true); return; }
+  androidSpeech=null;
+  setAudioPlaying(false);
+  if (phase==='timeout') androidReader.stopWord();
+  if (phase==='error' || phase==='timeout') retry();
+}
+
+async function getJson(url,timeout=5700) {
+  try {
+    const response=await fetch(url,{signal:AbortSignal.timeout(timeout),credentials:'omit',referrerPolicy:'no-referrer'});
+    return response.ok ? await response.json() : null;
+  } catch { return null; }
+}
+
+function locationTag(tags) {
+  const text = (tags || []).join(' ').toLowerCase().replaceAll('_',' ');
+  if (/\b(?:uk|british|rp|received[ -]pronunciation)\b/.test(text)) return 'en-GB';
+  if (/\b(?:us|american|general[ -]american)\b/.test(text) && !/canadian|latin|south american/.test(text)) return 'en-US';
+  if (/australia|canada|ireland|scotland|new zealand|wales|india/.test(text)) return 'other';
+  return '';
+}
+
+function commonsAudio(value) {
+  try { const url = new URL(value); return url.protocol === 'https:' && url.hostname === 'upload.wikimedia.org' ? url.href : ''; }
+  catch { return ''; }
+}
+
+function remoteEntry(data) {
+  const audio={};
+  for (const entry of data?.entries || []) {
+    for (const pronunciation of entry.pronunciations || []) {
+      const dialect=locationTag(pronunciation.tags);
+      const url=commonsAudio(pronunciation.url || pronunciation.audio || pronunciation.text);
+      if (url && voiceLocales[dialect] && !audio[dialect]) audio[dialect]={url};
+    }
+  }
+  return {audio};
+}
+
+async function legacyEntry(data,key) {
+  if (!Array.isArray(data)) return null;
+  const audio={}, candidates=[], candidatesById=new Set();
+  for (const entry of data) {
+    for (const item of entry.phonetics || []) {
+      const file = item.audio || '';
+      const dialect = /(?:[-_.](?:us))\.(?:mp3|ogg|wav)(?:\?|$)/i.test(file) ? 'en-US' : /(?:[-_.](?:uk|gb))\.(?:mp3|ogg|wav)(?:\?|$)/i.test(file) ? 'en-GB' : '';
+      if (!dialect) continue;
+      const direct=commonsAudio(file);
+      if (direct && !audio[dialect]) audio[dialect]={url:direct};
+      const match=/^https:\/\/commons\.wikimedia\.org\/w\/index\.php\?curid=(\d+)$/.exec(item.sourceUrl || '');
+      if (match && !candidatesById.has(match[1])) { candidates.push({dialect,id:match[1]}); candidatesById.add(match[1]); }
+    }
+  }
+  const result={audio};
+  if (candidates.length) {
+    const ids=candidates.slice(0,5).map(candidate=>candidate.id).join('|');
+    const metadata=await getJson('https://commons.wikimedia.org/w/api.php?origin=*&action=query&prop=imageinfo&iiprop=url&pageids='+encodeURIComponent(ids)+'&format=json',3800);
+    for (const {id,dialect} of candidates) {
+      const page=metadata?.query?.pages?.[id];
+      const url=commonsAudio(page?.imageinfo?.[0]?.url);
+      if (url && !audio[dialect] && (key.startsWith('to ') || !/[-_]to[ _]/i.test(page.title))) {
+        audio[dialect]={url,source:'https://commons.wikimedia.org/?curid='+id};
+      }
+    }
+  }
+  return result;
+}
+
+function ensureAudio(key) {
+  if (key.length>68) return Promise.resolve(null);
+  const cached=state.lookup.get(key);
+  if (cached) return cached;
+  if (state.lookup.size>=180) state.lookup.delete(state.lookup.keys().next().value);
+  const query=encodeURIComponent(key);
+  const result=Promise.allSettled([
+    getJson('https://freedictionaryapi.com/api/v1/entries/en/'+query).then(remoteEntry),
+    getJson('https://api.dictionaryapi.dev/api/v2/entries/en/'+query).then(data=>legacyEntry(data,key))
+  ]).then(([remote,legacy])=>({remote:remote.value,legacy:legacy.value}));
+  state.lookup.set(key,result);
+  return result;
+}
+
+const dictionaryParts = {n:'名词',v:'动词',a:'形容词',r:'副词'};
+const dictionarySources=['local','oxford','cambridge'];
+const publisherNames={oxford:'牛津学习词典',cambridge:'剑桥英汉词典'};
+const chineseParts={n:'名词',v:'动词',vt:'及物动词',vi:'不及物动词',adj:'形容词',a:'形容词',adv:'副词',prep:'介词',conj:'连词',pron:'代词',det:'限定词',abbr:'缩写',int:'感叹词',interj:'感叹词',num:'数词'};
+const morphology = {
+  n:[['s',''],['ses','s'],['xes','x'],['zes','z'],['ches','ch'],['shes','sh'],['men','man'],['ies','y']],
+  v:[['s',''],['ies','y'],['es','e'],['es',''],['ed','e'],['ed',''],['ing','e'],['ing','']],
+  a:[['er',''],['est',''],['er','e'],['est','e']]
+};
+
+function getEntry() {
+  const key=state.selected?.key;
+  if (!key) return null;
+  const {entries={},senses=[],bases={},pronunciations={}}=state.glossary;
+  const owns=word=>Object.hasOwn(entries,word);
+  const possible=[];
+  for (const word of Object.hasOwn(bases,key) ? bases[key] : []) if (owns(word)) possible.push(word);
+  if (/^[a-z]+$/.test(key)) for (const [part,rules] of Object.entries(morphology)) {
+    for (const [suffix,replacement] of rules) {
+      if (!key.endsWith(suffix) || key.length<suffix.length+2) continue;
+      const word=key.slice(0,-suffix.length)+replacement;
+      if (owns(word) && entries[word][0].some(id=>senses[id][0]===part)) possible.push(word);
+    }
+  }
+  const alternatives=unique(possible).filter(word=>word!==key).slice(0,6);
+  const head=owns(key) ? key : alternatives[0];
+  const [ids=[],related=[],phrases=[]]=head ? entries[head] : [];
+  const primary=[];
+  const found=new Set();
+  for (const id of ids) {
+    const sense=senses[id];
+    if (!found.has(sense[0])) { primary.push(sense); found.add(sense[0]); }
+  }
+  const definitions=[...primary,...ids.map(id=>senses[id]).filter(sense=>!primary.includes(sense))].slice(0,7);
+  const synonyms=unique(definitions.flatMap(sense=>sense[2])).filter(word=>word!==key && word!==head).slice(0,10);
+  const chineseHead=[key,head,...alternatives].find(word=>word && Object.hasOwn(state.chinese,word));
+  return {key,head,definitions,synonyms,related,phrases,alternatives,chineseHead,
+    chinese:chineseHead ? state.chinese[chineseHead] : '',ipa:Object.hasOwn(pronunciations,key)?pronunciations[key]:''};
+}
+
+function renderPhonetic(entry=getEntry()) {
+  const line=byId('phonetic-line');
+  const ipa=state.accent==='en-US' ? entry?.ipa : '';
+  line.hidden=!ipa;
+  byId('phonetic-dialect').textContent='美式 · CMUdict';
+  byId('entry-ipa').textContent=ipa ? `/${ipa}/` : '';
+  line.title='依据卡内基梅隆大学 CMUdict 转写。¹ 为主重音，² 为次重音。';
+}
+
+function entryButton(value,style) {
+  const button=node('button',style,value);
+  button.type='button'; button.lang='en'; button.dataset.entry=value;
+  button.title='查看 '+value+' 的词条';
+  return button;
+}
+
+function addSection(parent,title) {
+  const section=node('section','entry-section');
+  section.append(node('h3','',title));
+  parent.append(section);
+  return section;
+}
+
+function addChips(parent,title,values) {
+  if (!values.length) return;
+  const list=node('div','chips');
+  for (const value of values) list.append(entryButton(value,'chip'));
+  addSection(parent,title).append(list);
+}
+
+function appendLexicalText(parent,text) {
+  let end=0;
+  for (const match of text.matchAll(wordPattern)) {
+    if (match.index>end) parent.append(text.slice(end,match.index));
+    parent.append(entryButton(match[0],'inline-lex'));
+    end=match.index+match[0].length;
+  }
+  if (end<text.length) parent.append(text.slice(end));
+  parent.lang='en';
+}
+
+function makeLink(label,url) {
+  const link=node('a','',label);
+  link.href=url; link.target='_blank'; link.rel='noopener noreferrer';
+  return link;
+}
+
+function publisherURL(source,key) {
+  const query=encodeURIComponent(key);
+  const edition=state.accent==='en-US'?'american_english':'english';
+  return source==='oxford'
+    ? `https://www.oxfordlearnersdictionaries.com/search/${edition}/?q=${query}`
+    : `https://dictionary.cambridge.org/search/english-chinese-simplified/direct/?q=${query}`;
+}
+
+function selectDictionarySource(source) {
+  if (!state.selected || !dictionarySources.includes(source)) return;
+  state.dictionarySource=source;
+  renderEntry();
+}
+
+function chineseSection(output,entry) {
+  const section=addSection(output,'中文释义');
+  if (!entry.chinese) {
+    section.append(node('p','muted',state.chineseError ? '中文词库加载失败。' : state.chineseLoaded ? '中文词库暂无此词。' : '正在加载中文词库…'));
+    return;
+  }
+  const cite=node('p','entry-source');
+  cite.append(makeLink('ECDICT 英汉词库','https://github.com/skywind3000/ECDICT'));
+  if (entry.chineseHead!==entry.key) cite.append(' · 参考原形 ',entryButton(entry.chineseHead,'inline-lex'));
+  section.append(cite);
+  for (const meaning of entry.chinese.split('\n')) {
+    const row=node('p','chinese-definition');
+    const match=/^([a-z]+)\.\s*(.*)/i.exec(meaning);
+    if (match && chineseParts[match[1]]) row.append(node('span','pos',chineseParts[match[1]]),match[2]);
+    else row.textContent=meaning;
+    section.append(row);
+  }
+}
+
+function renderQuickMeaning(entry) {
+  const values=entry?.chinese.split('\n').slice(0,2).map(line=>line.replace(/^([a-z]+)\.\s*/i,'')) || [];
+  const brief=values.filter(Boolean).join(' · ');
+  const message=brief || (entry ? (state.chineseLoaded || state.chineseError ? '暂无中文释义' : '正在加载中文释义…') : '点英文单词，听发音和看中文。');
+  for (const id of ['text-quick-meaning','book-quick-meaning']) {
+    const strip=byId(id);
+    const word=entry ? state.selected.word : '';
+    const signature=word+'\n'+message;
+    if (strip.dataset.translation===signature) continue;
+    strip.dataset.translation=signature;
+    const gloss=node('span','quick-gloss',message);
+    gloss.title=message;
+    const title=word ? node('strong','',word) : null;
+    if (title) title.lang='en';
+    strip.replaceChildren(...(title ? [title,gloss] : [gloss]));
+  }
+}
+
+function renderEntry(preserve = false) {
+  const entry=getEntry();
+  renderQuickMeaning(entry);
+  if (compactReader.matches) return;
+  const word=byId('entry-word');
+  word.classList.toggle('is-empty',!entry);
+  word.lang=entry?'en':'zh-CN';
+  word.textContent=entry ? state.selected.word : '选择一个单词';
+  replay.disabled=!entry;
+  if (entry) replay.setAttribute('aria-label','重播 '+state.selected.word);
+  byId('entry-back').hidden=!state.entryHistory.length;
+  byId('dictionary-tabs').hidden=!entry;
+  dictionaryBody.setAttribute('aria-labelledby',entry ? 'dictionary-'+state.dictionarySource : 'dictionary-title');
+  for (const source of dictionarySources) {
+    const tab=byId('dictionary-'+source);
+    const current=state.dictionarySource===source;
+    tab.setAttribute('aria-selected',String(current));
+    tab.tabIndex=current ? 0 : -1;
+  }
+  renderPhonetic(entry);
+  const oldTop=preserve ? dictionaryBody.scrollTop : 0;
+  const active=document.activeElement;
+  const focused=preserve && dictionaryBody.contains(active) ? active.dataset.entry || active.href : null;
+  const output=document.createDocumentFragment();
+  if (!entry) output.append(node('p','empty-entry','点击正文中的英文单词，查看释义和词典原文。'));
+  else if (state.dictionarySource!=='local') {
+    const source=state.dictionarySource;
+    const publisher=node('section','publisher-card');
+    publisher.append(node('h3','',publisherNames[source]),node('p','muted','出版社的词条页面仅允许在其官网内显示。'));
+    const links=node('p','official-links');
+    links.append(makeLink('在官网打开此词 ↗',publisherURL(source,entry.key)));
+    publisher.append(links); output.append(publisher);
+  }
+  else {
+    if (entry.definitions.length) {
+      const section=addSection(output,'英文释义');
+      const sourceLine=node('p','entry-source');
+      sourceLine.append(makeLink('普林斯顿大学 WordNet 3.1',`https://wordnetweb.princeton.edu/perl/webwn?s=${encodeURIComponent(entry.head)}`));
+      section.append(sourceLine);
+      if (entry.head!==entry.key) {
+        const base=node('p','muted','词形原词 ');
+        base.append(entryButton(entry.head,'inline-lex')); section.append(base);
+      }
+      const more=entry.definitions.length>2 ? node('details','more-senses') : null;
+      more?.append(node('summary','',`更多英文义项 (${entry.definitions.length-2})`));
+      for (const [index,[part,gloss,,example]] of entry.definitions.entries()) {
+        const paragraph=node('p','meaning');
+        paragraph.append(node('span','pos',dictionaryParts[part]));
+        const definition=node('span'); appendLexicalText(definition,gloss); paragraph.append(definition);
+        if (example) {
+          const illustration=node('span','example wordnet-example');
+          appendLexicalText(illustration,example); paragraph.append(illustration);
+        }
+        (index<2 ? section : more).append(paragraph);
+      }
+      if (more) section.append(more);
+    } else addSection(output,'英文释义').append(node('p','muted',state.glossary.senses ? 'WordNet 暂无此词条。' : state.glossaryError ? '英文词库加载失败。' : '正在加载普林斯顿离线词库…'));
+    chineseSection(output,entry);
+    addChips(output,'同义词',entry.synonyms);
+    addChips(output,'衍生词',entry.related);
+    addChips(output,'相关短语',entry.phrases);
+    addChips(output,'可查原形',entry.alternatives);
+  }
+  dictionaryBody.replaceChildren(output);
+  dictionaryBody.scrollTop=oldTop;
+  if (focused) [...dictionaryBody.querySelectorAll('button,a')].find(control=>(control.dataset.entry || control.href)===focused)?.focus({preventScroll:true});
+}
+
+function visitEntry(value) {
+  const key=wordKey(value);
+  if (!state.selected || !key) return;
+  if (state.selected.key!==key) {
+    state.entryHistory.push({entry:state.selected,scroll:dictionaryBody.scrollTop});
+    state.selected={word:value,key};
+    state.dictionarySource='local';
+    renderEntry();
+    byId('entry-word').focus({preventScroll:true});
+  }
+  speakWord(value);
+}
+
+function backEntry() {
+  const previous=state.entryHistory.pop();
+  if (!previous) return;
+  stopSpeech(); showNotice();
+  state.selected=previous.entry;
+  state.dictionarySource='local';
+  renderEntry();
+  dictionaryBody.scrollTop=previous.scroll;
+  byId('entry-word').focus({preventScroll:true});
+}
+
+byId('dictionary-tabs').addEventListener('click',event=>{
+  const tab=event.target.closest('[data-dictionary-source]');
+  if (tab) selectDictionarySource(tab.dataset.dictionarySource);
+});
+byId('dictionary-tabs').addEventListener('keydown',event=>{
+  const active=dictionarySources.indexOf(state.dictionarySource);
+  const indices={ArrowLeft:(active+2)%3,ArrowRight:(active+1)%3,Home:0,End:2};
+  if (!Object.hasOwn(indices,event.key)) return;
+  event.preventDefault();
+  const source=dictionarySources[indices[event.key]];
+  selectDictionarySource(source);
+  byId('dictionary-'+source).focus();
+});
+
+
+function setSheet(open) {
+  open &&= !compactReader.matches;
+  byId('dictionary').dataset.open=String(open);
+  byId('sheet-spacer').dataset.open=String(open && state.view==='text');
+}
+
+function isSheetLayout() {
+  return !compactReader.matches && matchMedia(state.view==='file' ? '(max-width:950px)' : '(max-width:680px)').matches;
+}
+
+function syncReaderLayout() {
+  const wasCompact=document.body.dataset.compactReader==='true';
+  document.body.dataset.compactReader=String(compactReader.matches);
+  if (compactReader.matches) setSheet(false);
+  else if (wasCompact && state.selected) setSheet(true);
+  renderEntry(true);
+}
+
+function selectWord(button) {
+  if (state.activeWord) { state.activeWord.setAttribute('aria-pressed','false'); state.activeWord.dataset.speaking='false'; }
+  state.activeWord=button;
+  button.setAttribute('aria-pressed','true');
+  state.selected={word:button.dataset.word,key:wordKey(button.dataset.word)};
+  state.entryHistory=[];
+  state.dictionarySource='local';
+  speakWord(state.selected.word);
+  setSheet(true);
+  renderEntry();
+  if (state.view==='text' && isSheetLayout()) requestAnimationFrame(() => {
+    if (button !== state.activeWord || byId('dictionary').dataset.open!=='true') return;
+    const overlap=button.getBoundingClientRect().bottom - byId('dictionary').getBoundingClientRect().top + 16;
+    if (overlap > 0) window.scrollBy({top:overlap,behavior:'instant'});
+  });
+}
+
+function clearSelection() {
+  stopSpeech();
+  if (state.activeWord) state.activeWord.setAttribute('aria-pressed','false');
+  state.selected=null;
+  state.activeWord=null;
+  state.entryHistory=[];
+  state.dictionarySource='local';
+  setSheet(false);
+  showNotice();
+}
+
+function divideText(text) {
+  const pages=[];
+  const size=4700;
+  let index=0;
+  while (index<text.length) {
+    let end=Math.min(index+size,text.length);
+    if (end<text.length) {
+      const line=text.lastIndexOf('\n',end);
+      const space=text.lastIndexOf(' ',end);
+      if (line>index+size*0.62) end=line+1;
+      else if (space>index+size*0.62) end=space+1;
+      else while (end<text.length && end<index+size+450 && !/\s/.test(text[end])) end++;
+      if (/[\uD800-\uDBFF]/.test(text[end-1])) end++;
+    }
+    pages.push(text.slice(index,end));
+    index=end;
+  }
+  return pages;
+}
+
+function clickableText(text) {
+  const output=document.createDocumentFragment();
+  let index=0;
+  for (const match of text.matchAll(wordPattern)) {
+    if (match.index>index) output.append(document.createTextNode(text.slice(index,match.index)));
+    const word=match[0];
+    if (word.length<=180) {
+      const button=node('button','word',word);
+      button.type='button'; button.lang='en'; button.dataset.word=word;
+      button.setAttribute('aria-pressed','false');
+      button.title='点击朗读';
+      output.append(button);
+    } else output.append(document.createTextNode(word));
+    index=match.index+word.length;
+  }
+  if (index<text.length) output.append(document.createTextNode(text.slice(index)));
+  return output;
+}
+
+function renderPage() {
+  const text=state.pages[state.page] || '';
+  const output=clickableText(text);
+  if (!text) { const p=node('p','reader-empty','在原文框输入文字，或导入一个文件。'); p.lang='zh-CN'; output.append(p); }
+  else if (!/[\p{Script=Latin}]/u.test(text)) { const p=node('p','reader-empty','这一段里没有可点读的英文单词。'); p.lang='zh-CN'; output.append(p); }
+  reading.replaceChildren(output);
+  reading.scrollTop=0;
+  warmVisibleWords();
+  byId('pager').hidden=state.pages.length<2;
+  byId('page-number').textContent=`${state.page+1} / ${state.pages.length}`;
+  byId('prev').disabled=state.page===0;
+  byId('next').disabled=state.page>=state.pages.length-1;
+}
+
+const filePane=byId('file-pane');
+const bookArticle=byId('file-article');
+const bookMeasure=byId('book-measure');
+const bookSlider=byId('book-progress');
+const bookPrevious=byId('book-prev');
+const bookNext=byId('book-next');
+const bookNumber=byId('book-page-number');
+const overview=byId('book-overview');
+const overviewList=byId('book-overview-list');
+const overviewGrid=byId('book-overview-grid');
+const overviewText=byId('book-overview-text');
+const book={text:'',start:0,end:0,layout:'',page:null,ends:[],complete:false,request:null,generation:0,scheduled:false,
+  font:Number(preference('book-font')) || (matchMedia('(max-width:540px)').matches ? 22 : 26)};
+let overviewKey='';
+let overviewTextSource=null;
+
+function wordCount(text) {
+  let count=0;
+  for (const match of text.matchAll(wordPattern)) if (match[0].length<=180) count++;
+  return `${count.toLocaleString('zh-CN')} 个可点读词`;
+}
+
+function textStatus(message,tone='') {
+  const status=byId('text-status');
+  status.textContent=message;
+  status.dataset.tone=tone;
+}
+
+function setView(view) {
+  if (state.view===view) return;
+  state.viewScroll[state.view]=window.scrollY;
+  clearSelection();
+  state.view=view;
+  const file=view==='file';
+  document.body.dataset.view=view;
+  byId('workspace').classList.toggle('file-workspace',file);
+  byId('text-pane').hidden=byId('text-intro').hidden=file;
+  filePane.hidden=!file;
+  byId('skip-reading').href=file ? (book.text ? '#file-article' : '#pick') : '#reader-card';
+  for (const name of ['text','file']) {
+    const button=byId(name+'-mode');
+    if (view===name) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+  renderEntry();
+  if (file && book.text) {
+    if (book.layout!==bookLayout()) renderBook();
+    window.scrollTo({top:0,behavior:'instant'});
+    scheduleBookIndex();
+    placeBookDictionary();
+  } else window.scrollTo({top:state.viewScroll[view],behavior:'instant'});
+  warmVisibleWords();
+}
+
+function bookLayout() {
+  return `${fileReading.clientWidth}:${fileReading.clientHeight}:${book.font}`;
+}
+
+function pageLinebreaks(from,to) {
+  const text=book.text.slice(from,to);
+  const stops=[from];
+  let index=0;
+  function plain(limit) {
+    while (index<limit) {
+      const point=text.codePointAt(index);
+      index+=point>0xffff ? 2 : 1;
+      while (index<limit && /\p{M}/u.test(text[index])) index++;
+      stops.push(from+index);
+    }
+  }
+  for (const match of text.matchAll(wordPattern)) {
+    if (match[0].length>180) continue;
+    plain(match.index);
+    index=match.index+match[0].length;
+    stops.push(from+index);
+  }
+  plain(text.length);
+  return stops;
+}
+
+function bookAnchor(target) {
+  const position=Math.max(0,Math.min(book.text.length,target));
+  const stops=pageLinebreaks(Math.max(0,position-185),Math.min(book.text.length,position+185));
+  return stops.findLast(stop=>stop<=position) ?? position;
+}
+
+function bookContent(from,to) {
+  const content=document.createDocumentFragment();
+  const text=book.text.slice(from,to).trim();
+  if (!text) return content;
+  for (const paragraph of text.split(/\n[\t ]*\n(?:[\t ]*\n)*/)) {
+    const block=node('p','book-paragraph');
+    block.append(clickableText(paragraph));
+    content.append(block);
+  }
+  return content;
+}
+
+function fitsBook(from,to) {
+  bookMeasure.replaceChildren(bookContent(from,to));
+  return bookMeasure.scrollHeight<=fileReading.clientHeight;
+}
+
+function pageLimit(anchor,reverse=false) {
+  const radius=Math.min(14000,Math.max(3200,Math.ceil(fileReading.clientWidth*fileReading.clientHeight/book.font**2*4+300)));
+  const low=reverse ? bookAnchor(anchor-radius) : anchor;
+  const high=reverse ? anchor : bookAnchor(anchor+radius);
+  const boundaries=pageLinebreaks(low,high);
+  let lo=reverse ? 0 : 1;
+  let hi=reverse ? boundaries.length-2 : boundaries.length-1;
+  let limit=boundaries[reverse ? Math.max(0,hi) : Math.min(1,hi)];
+  while (lo<=hi) {
+    const mid=Math.floor((lo+hi)/2);
+    const position=boundaries[mid];
+    const fits=reverse ? fitsBook(position,anchor) : fitsBook(anchor,position);
+    if (fits) limit=position;
+    if (fits===reverse) hi=mid-1;
+    else lo=mid+1;
+  }
+  if (!reverse) while (limit<book.text.length && /\s/u.test(book.text[limit])) limit++;
+  bookMeasure.replaceChildren();
+  return limit ?? anchor;
+}
+
+function addIndexedPage() {
+  if (book.complete) return;
+  const start=book.ends.at(-1) || 0;
+  const end=pageLimit(start);
+  book.ends.push(end);
+  book.complete=end>=book.text.length;
+}
+
+function pageAtOffset(offset) {
+  if (offset>=(book.ends.at(-1) || 0)) return book.complete ? book.ends.length-1 : null;
+  let lo=0, hi=book.ends.length-1;
+  while (lo<hi) {
+    const middle=Math.floor((lo+hi)/2);
+    if (book.ends[middle]>offset) hi=middle;
+    else lo=middle+1;
+  }
+  return lo;
+}
+
+function showBookRange(start,end) {
+  if (state.activeWord && fileReading.contains(state.activeWord)) state.activeWord=null;
+  book.start=start;
+  book.end=end;
+  fileReading.replaceChildren(bookContent(book.start,book.end));
+  const progress=book.end===book.text.length ? 100 : Math.floor(book.start*100/book.text.length);
+  bookSlider.value=progress;
+  bookSlider.setAttribute('aria-valuetext',`${progress}%`);
+  bookSlider.disabled=book.start===0 && book.end===book.text.length;
+  bookPrevious.disabled=book.start===0;
+  bookNext.disabled=book.end>=book.text.length;
+  byId('book-position').value=`${progress}%`;
+  bookNumber.value=book.page===null ? '' : String(book.page+1);
+  warmVisibleWords();
+}
+
+function showIndexedPage(index) {
+  book.page=index;
+  showBookRange(book.ends[index-1] || 0,book.ends[index]);
+}
+
+function indexNote(message='') {
+  byId('book-index-note').textContent=message;
+}
+
+function resolveBookRequest() {
+  const request=book.request;
+  if (!request) return;
+  const index=request.page ?? pageAtOffset(request.offset);
+  if (index===null || index<0) return;
+  if (index<book.ends.length) {
+    book.request=null;
+    indexNote();
+    showIndexedPage(index);
+  } else if (book.complete) {
+    book.request=null;
+    indexNote(`请输入 1–${book.ends.length} 的页码。`);
+  }
+}
+
+function refreshBookIndexInfo() {
+  byId('book-page-total').value=book.complete ? String(book.ends.length) : '…';
+  if (overview.open) drawBookOverview();
+}
+
+function scheduleBookIndex() {
+  if (book.scheduled || book.complete || !book.text || state.view!=='file') return;
+  const generation=book.generation;
+  book.scheduled=true;
+  const index=deadline=>{
+    if (generation!==book.generation) return;
+    book.scheduled=false;
+    if (state.view!=='file' || book.layout!==bookLayout() || !fileReading.clientHeight) return;
+    const began=performance.now();
+    do {
+      addIndexedPage();
+    } while (!book.complete && performance.now()-began<13 && deadline?.timeRemaining()>5);
+    resolveBookRequest();
+    refreshBookIndexInfo();
+    scheduleBookIndex();
+  };
+  if (window.requestIdleCallback) requestIdleCallback(index,{timeout:book.request ? 80 : 180});
+  else setTimeout(index,24);
+}
+
+function renderBook(anchor=book.start, provisionalEnd) {
+  if (state.view!=='file' || !book.text || !fileReading.clientHeight) return;
+  const layout=bookLayout();
+  if (layout!==book.layout) {
+    const pendingPage=book.request?.page;
+    book.layout=layout; book.ends=[]; book.complete=false; book.scheduled=false; book.generation++;
+    book.request=pendingPage===undefined ? null : {page:pendingPage};
+  }
+  if (!book.ends.length) addIndexedPage();
+  const start=bookAnchor(Math.min(anchor,book.text.length-1));
+  const page=pageAtOffset(start);
+  if (page!==null) showIndexedPage(page);
+  else {
+    book.page=null;
+    showBookRange(start,provisionalEnd ?? pageLimit(start));
+    book.request ||= {offset:start};
+  }
+  resolveBookRequest();
+  refreshBookIndexInfo();
+  scheduleBookIndex();
+  placeBookDictionary();
+}
+
+function turnBook(direction) {
+  if (state.view!=='file' || !book.text || (direction<0 ? bookPrevious.disabled : bookNext.disabled)) return false;
+  book.request=null;
+  indexNote();
+  if (book.page!==null) {
+    const index=book.page+direction;
+    if (index>=book.ends.length) addIndexedPage();
+    showIndexedPage(index);
+    refreshBookIndexInfo();
+    scheduleBookIndex();
+  } else {
+    if (direction>0) renderBook(book.end);
+    else renderBook(pageLimit(book.start,true),book.start);
+  }
+  return true;
+}
+
+function jumpToBookPage(page) {
+  book.request=null;
+  indexNote();
+  if (page<0 || !Number.isSafeInteger(page) || book.complete && page>=book.ends.length) {
+    indexNote(book.complete ? `请输入 1–${book.ends.length} 的页码。` : '请输入正整数页码。');
+    return;
+  }
+  if (page<book.ends.length) {
+    showIndexedPage(page);
+    refreshBookIndexInfo();
+  } else {
+    book.request={page};
+    indexNote(`正在定位第 ${page+1} 页…`);
+    scheduleBookIndex();
+  }
+}
+
+function overviewDimensions() {
+  const style=getComputedStyle(overviewList);
+  return [Number(style.getPropertyValue('--overview-columns')),parseFloat(style.getPropertyValue('--overview-row'))];
+}
+
+function drawBookOverview() {
+  const count=book.ends.length;
+  byId('book-overview-count').textContent=book.complete ? `共 ${count} 页` : `已整理 ${count} 页，正在分页…`;
+  if (overviewList.hidden) return;
+  const [columns,rowHeight]=overviewDimensions();
+  const firstRow=Math.max(0,Math.floor(overviewList.scrollTop/rowHeight)-2);
+  const lastRow=Math.ceil((overviewList.scrollTop+overviewList.clientHeight)/rowHeight)+2;
+  const first=firstRow*columns;
+  const last=Math.min(count,lastRow*columns);
+  const key=[book.generation,book.page,count,first,last,columns,rowHeight].join(':');
+  if (key===overviewKey) return;
+  overviewKey=key;
+  byId('book-overview-track').style.height=`${Math.ceil(count/columns)*rowHeight}px`;
+  overviewGrid.style.transform=`translateY(${firstRow*rowHeight}px)`;
+  const focused=overviewGrid.contains(document.activeElement) ? document.activeElement.dataset.pageIndex : null;
+  const cards=document.createDocumentFragment();
+  for (let index=first;index<last;index++) {
+    const card=node('button','book-thumbnail');
+    card.type='button';
+    card.dataset.pageIndex=String(index);
+    if (index===book.page) card.setAttribute('aria-current','page');
+    const excerpt=book.text.slice(book.ends[index-1] || 0,book.ends[index]).trim().slice(0,230);
+    card.append(node('strong','',`第 ${index+1} 页`),node('span','',excerpt));
+    cards.append(card);
+  }
+  overviewGrid.replaceChildren(cards);
+  if (focused!==null && focused!==undefined) overviewGrid.querySelector(`[data-page-index="${focused}"]`)?.focus({preventScroll:true});
+}
+
+function showOverviewMode(full) {
+  overviewText.hidden=!full;
+  overviewList.hidden=full;
+  byId('overview-full').setAttribute('aria-pressed',String(full));
+  byId('overview-tiles').setAttribute('aria-pressed',String(!full));
+  if (full && overviewTextSource!==book.text) {
+    const text=document.createDocumentFragment();
+    for (const chunk of divideText(book.text)) text.append(node('div','book-overview-passage',chunk));
+    overviewText.replaceChildren(text);
+    overviewText.scrollTop=0;
+    overviewTextSource=book.text;
+  }
+  drawBookOverview();
+}
+
+byId('book-overview-open').addEventListener('click',()=>{
+  overview.showModal();
+  showOverviewMode(false);
+  const [columns,rowHeight]=overviewDimensions();
+  overviewList.scrollTop=Math.max(0,Math.floor((book.page ?? 0)/columns)*rowHeight-rowHeight);
+  drawBookOverview();
+  scheduleBookIndex();
+});
+byId('overview-tiles').addEventListener('click',()=>showOverviewMode(false));
+byId('overview-full').addEventListener('click',()=>showOverviewMode(true));
+overviewList.addEventListener('scroll',drawBookOverview,{passive:true});
+byId('book-overview-close').addEventListener('click',()=>overview.close());
+overviewGrid.addEventListener('click',event=>{
+  const card=event.target.closest('[data-page-index]');
+  if (!card) return;
+  jumpToBookPage(Number(card.dataset.pageIndex));
+  overview.close();
+});
+
+function setBookFont(size) {
+  book.font=Math.max(17,Math.min(38,size));
+  bookArticle.style.setProperty('--book-font',`${book.font}px`);
+  byId('book-size').value=String(book.font);
+  byId('book-smaller').disabled=book.font<=17;
+  byId('book-larger').disabled=book.font>=38;
+}
+
+function showDocument(name,text) {
+  overviewTextSource=null;
+  overviewText.replaceChildren();
+  book.text=text;
+  book.start=book.end=0;
+  book.layout='';
+  book.request=null;
+  indexNote();
+  state.viewScroll.file=0;
+  filePane.dataset.loaded='true';
+  byId('file-action').textContent='更换文件';
+  byId('file-name').textContent=name;
+  byId('file-name').title=name;
+  bookArticle.hidden=false;
+  if (state.view==='file') {
+    renderBook(0);
+    byId('skip-reading').href='#file-article';
+    window.scrollTo({top:0,behavior:'instant'});
+    bookArticle.focus({preventScroll:true});
+  }
+}
+
+setBookFont(book.font);
+bookPrevious.addEventListener('click',()=>turnBook(-1));
+bookNext.addEventListener('click',()=>turnBook(1));
+for (const [id,delta] of [['book-smaller',-2],['book-larger',2]]) {
+  byId(id).addEventListener('click',()=>{
+    setBookFont(book.font+delta);
+    preference('book-font',String(book.font));
+    renderBook();
+  });
+}
+byId('book-jump').addEventListener('submit',event=>{
+  event.preventDefault();
+  const value=bookNumber.value.trim().normalize('NFKC');
+  jumpToBookPage(/^\d+$/.test(value) ? Number(value)-1 : -1);
+});
+bookSlider.addEventListener('input',()=>{
+  const value=`${bookSlider.value}%`;
+  byId('book-position').value=value;
+  bookSlider.setAttribute('aria-valuetext',value);
+});
+bookSlider.addEventListener('change',()=>{
+  const progress=Number(bookSlider.value);
+  book.request=null;
+  indexNote();
+  if (progress===100) {
+    if (book.complete) jumpToBookPage(book.ends.length-1);
+    else {
+      book.page=null;
+      showBookRange(pageLimit(book.text.length,true),book.text.length);
+      book.request={offset:book.text.length};
+      scheduleBookIndex();
+    }
+  } else renderBook(bookAnchor(Math.floor(book.text.length*progress/100)));
+});
+
+const topBar=document.querySelector('.topbar');
+function measureBookChrome() {
+  byId('workspace').style.setProperty('--book-chrome',`${Math.ceil(topBar.getBoundingClientRect().height)}px`);
+}
+function placeBookDictionary() {
+  if (state.view!=='file' || !book.text) return;
+  const y=byId('book-nav').getBoundingClientRect().top;
+  const inset=Math.max(0,Math.min(140,Math.ceil(innerHeight-y+3)));
+  byId('workspace').style.setProperty('--book-nav-inset',`${inset}px`);
+}
+measureBookChrome();
+const bookResize=new ResizeObserver(entries=>{
+  if (entries.some(entry=>entry.target===topBar)) measureBookChrome();
+  if (state.view==='file' && book.text && book.layout!==bookLayout()) renderBook();
+  placeBookDictionary();
+  if (overview.open) drawBookOverview();
+});
+bookResize.observe(topBar);
+bookResize.observe(fileReading);
+window.addEventListener('scroll',placeBookDictionary,{passive:true});
+
+document.addEventListener('keydown',event=>{
+  if (state.view!=='file' || overview.open || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented ||
+    event.target.closest?.('input,textarea,select,audio,.dictionary,[contenteditable]')) return;
+  const direction=({ArrowLeft:-1,PageUp:-1,ArrowRight:1,PageDown:1})[event.key];
+  if (direction && turnBook(direction)) event.preventDefault();
+});
+
+let swipeStart=null, suppressTap=0, wheelAmount=0, lastWheelTurn=0;
+fileReading.addEventListener('touchstart',event=>{
+  const touch=event.touches[0];
+  swipeStart=event.touches.length===1 && touch ? {x:touch.clientX,y:touch.clientY} : null;
+},{passive:true});
+fileReading.addEventListener('touchcancel',()=>{swipeStart=null;},{passive:true});
+fileReading.addEventListener('touchend',event=>{
+  const touch=event.changedTouches[0];
+  if (!swipeStart || !touch) return;
+  const dx=touch.clientX-swipeStart.x, dy=touch.clientY-swipeStart.y;
+  swipeStart=null;
+  if (Math.abs(dx)>47 && Math.abs(dx)>Math.abs(dy)*1.45 && !String(getSelection())) {
+    event.preventDefault(); suppressTap=performance.now()+360; turnBook(dx<0 ? 1 : -1);
+  }
+},{passive:false});
+fileReading.addEventListener('click',event=>{
+  if (performance.now()<suppressTap) { event.stopImmediatePropagation(); return; }
+  if (event.target.closest('.word') || !event.detail || String(getSelection())) return;
+  const box=fileReading.getBoundingClientRect();
+  const x=(event.clientX-box.left)/box.width;
+  if (x<.12 || x>.88) turnBook(x<.12 ? -1 : 1);
+},true);
+fileReading.addEventListener('wheel',event=>{
+  if (event.ctrlKey || Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
+  if (bookPrevious.disabled && bookNext.disabled) return;
+  event.preventDefault();
+  if (performance.now()-lastWheelTurn<380) return;
+  wheelAmount+=event.deltaY*(event.deltaMode===1 ? 16 : event.deltaMode===2 ? fileReading.clientHeight : 1);
+  if (Math.abs(wheelAmount)<48) return;
+  turnBook(Math.sign(wheelAmount));
+  wheelAmount=0;
+  lastWheelTurn=performance.now();
+},{passive:false});
+
+
+let inputTimer;
+function sourceStatus(message,tone='') {
+  byId('file-status').textContent=message;
+  byId('file-status').dataset.tone=tone;
+}
+
+function refreshReader(demo = false) {
+  clearTimeout(inputTimer);
+  const text=source.value.replace(/\r\n?/g,'\n');
+  byId('clear').disabled=!text;
+  if (text === state.text && !demo) return;
+  state.text=text;
+  if (state.view==='text') clearSelection();
+  const valid=text.length<=textLimit;
+  if (!valid) textStatus('文字超过 500 万字符，请拆分后再点读。','error');
+  state.pages=valid ? divideText(text.trim()) : [];
+  state.page=0;
+  byId('count').textContent=wordCount(valid ? text : '');
+  renderPage();
+  if (demo && !compactReader.matches) {
+    state.selected={word:'Water',key:'water'};
+    state.activeWord=reading.querySelector('.word');
+    state.activeWord?.setAttribute('aria-pressed','true');
+  }
+  if (state.view==='text') renderEntry();
+}
+
+function cancelImport() {
+  if (state.fileRun) state.fileRun.abort();
+  state.fileRun=null;
+  byId('drop').removeAttribute('aria-busy');
+}
+
+async function showFile(file) {
+  if (!file) return;
+  sharedFile?.abort();
+  sharedFile=null;
+  setView('file');
+  cancelImport();
+  const run=new AbortController();
+  state.fileRun=run;
+  byId('drop').setAttribute('aria-busy','true');
+  const report=message=>{ if (state.fileRun===run) sourceStatus(message); };
+  report('正在读取 '+file.name+'…');
+  try {
+    const result = await extractFile(file,report,run.signal);
+    if (state.fileRun !== run) return;
+    const text=result.text.replaceAll('\u0000','').trim();
+    if (!text) throw new Error('这个文件没有提取到文字。可以尝试清晰的截图或带文字层的 PDF。');
+    if (text.length>textLimit) throw new Error('提取文本超过 500 万字符，请拆分后再导入。');
+    showDocument(file.name,text);
+    sourceStatus(result.note || '',result.note ? 'error' : 'good');
+  } catch(error) {
+    if (state.fileRun === run) {
+      console.warn('文件读取失败',error);
+      sourceStatus(/[\u4e00-\u9fff]/.test(error.message || '') ? error.message : '无法读取文件。请检查文件是否完好、格式是否受支持。','error');
+    }
+  } finally { if (state.fileRun === run) cancelImport(); }
+}
+
+for (const button of accentButtons) button.addEventListener('click',() => {
+  if (state.accent === button.dataset.accent) return;
+  const wasPlaying = state.playing;
+  stopSpeech();
+  showNotice();
+  state.accent = button.dataset.accent;
+  preference('accent',state.accent);
+  updateAccent();
+  if (state.selected) { renderEntry(true); if (wasPlaying) speakWord(state.selected.word); }
+});
+
+synth?.addEventListener('voiceschanged',updateVoices);
+voiceSelect.addEventListener('change',()=> {
+  preference('voice:'+state.accent,voiceSelect.value);
+  showNotice();
+  updateVoices();
+});
+
+source.addEventListener('input',()=> {
+  textStatus('');
+  clearTimeout(inputTimer);
+  inputTimer=setTimeout(()=>refreshReader(),100);
+});
+byId('demo').addEventListener('click',()=>{
+  source.value=demonstration; textStatus(''); refreshReader(true);
+});
+byId('clear').addEventListener('click',()=>{
+  source.value=''; textStatus(''); refreshReader(); source.focus();
+});
+byId('pick').addEventListener('click',()=>byId('file').click());
+byId('file').addEventListener('change',event=>{
+  const file=event.target.files[0]; event.target.value=''; void showFile(file);
+});
+const zone=byId('drop');
+const hasFiles=event=>Array.from(event.dataTransfer?.types || []).includes('Files');
+zone.addEventListener('dragover',event=>{
+  if (!hasFiles(event)) return;
+  event.preventDefault(); event.dataTransfer.dropEffect='copy'; zone.classList.add('dragging');
+});
+zone.addEventListener('dragleave',event=>{ if (!zone.contains(event.relatedTarget)) zone.classList.remove('dragging'); });
+zone.addEventListener('drop',event=>{
+  if (!event.dataTransfer?.files.length) return;
+  event.preventDefault(); zone.classList.remove('dragging'); void showFile(event.dataTransfer.files[0]);
+});
+document.addEventListener('dragover',event=>{ if (hasFiles(event)) event.preventDefault(); });
+document.addEventListener('drop',event=>{ if (hasFiles(event)) event.preventDefault(); });
+byId('text-mode').addEventListener('click',()=>setView('text'));
+byId('file-mode').addEventListener('click',()=>setView('file'));
+for (const surface of [reading,fileReading]) {
+surface.addEventListener('click',event=>{
+  const button=event.target.closest('.word'); if (button) selectWord(button);
+});
+surface.addEventListener('pointerover',event=>{
+  const button=event.target.closest('.word');
+  if (button) void prepareClip(findLocalClip(wordKey(button.dataset.word),state.accent));
+});
+surface.addEventListener('pointerdown',event=>{
+  const button=event.target.closest('.word');
+  if (!button || event.button!==0 || !findLocalClip(wordKey(button.dataset.word),state.accent)) return;
+  const context=audioOutput();
+  if (context) void startAudioOutput(context).catch(()=>{});
+});
+}
+dictionaryBody.addEventListener('click',event=>{
+  const button=event.target.closest('[data-entry]'); if (button) visitEntry(button.dataset.entry);
+});
+byId('entry-back').addEventListener('click',backEntry);
+replay.addEventListener('click',()=>{ if (state.selected) speakWord(state.selected.word); });
+function closeWordPanel() {
+  setSheet(false);
+  (state.activeWord || (state.view==='file' ? bookArticle : null))?.focus({preventScroll:true});
+}
+byId('close-sheet').addEventListener('click',closeWordPanel);
+if (androidReader) {
+  const wechatPick=byId('wechat-pick');
+  wechatPick.hidden=false;
+  wechatPick.addEventListener('click',()=>androidReader.showWeChatImportHelp());
+  const updateButton=byId('android-updates');
+  updateButton.hidden=false;
+  updateButton.addEventListener('click',()=>androidReader.showUpdates());
+  window.tapReaderAndroidSpeech=finishAndroidSpeech;
+  window.tapReaderAndroidImport=async (endpoint,name,type) => {
+    if (!/^\/incoming\/[a-f0-9-]{36}$/.test(endpoint)) return;
+    sharedFile?.abort();
+    cancelImport();
+    const run=new AbortController();
+    sharedFile=run;
+    setView('file');
+    sourceStatus('正在接收 '+name+'…');
+    try {
+      const response=await fetch(endpoint,{cache:'no-store',signal:run.signal});
+      if (!response.ok) throw new Error('Share unavailable');
+      const blob=await response.blob();
+      if (sharedFile!==run) return;
+      sharedFile=null;
+      void showFile(new File([blob],name,{type}));
+    } catch {
+      if (sharedFile!==run) return;
+      sharedFile=null;
+      sourceStatus('无法接收文件，请重新分享或保存后用「选择文件」导入。','error');
+    }
+  };
+  window.tapReaderAndroidError=message=>{
+    sharedFile?.abort(); sharedFile=null; cancelImport();
+    setView('file'); sourceStatus(message,'error');
+  };
+  window.tapReaderAndroidText=text=>{
+    sharedFile?.abort(); sharedFile=null; cancelImport();
+    source.value=text; textStatus(''); setView('text'); refreshReader();
+  };
+  window.tapReaderAndroidBack=()=>{
+    if (overview.open) { overview.close(); return true; }
+    if (byId('dictionary').dataset.open==='true') { closeWordPanel(); return true; }
+    if (state.view==='file') { setView('text'); return true; }
+    return false;
+  };
+}
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && !overview.open && byId('dictionary').dataset.open==='true' && (state.view==='file' || isSheetLayout())) {
+    closeWordPanel();
+  }
+});
+function pageBy(offset) {
+  state.page=Math.max(0,Math.min(state.pages.length-1,state.page+offset));
+  clearSelection(); renderEntry(); renderPage();
+}
+byId('prev').addEventListener('click',()=>pageBy(-1));
+byId('next').addEventListener('click',()=>pageBy(1));
+
+byId('license-text').textContent=JSON.parse(byId('bundle-licenses').textContent);
+setupBackgroundMusic();
+for (const clip of recordingCredits) {
+  const description=node('p','',`${clip.word} · ${voiceLocales[clip.accent]} · ${clip.artist} · `);
+  description.append(makeLink('录音原件',clip.source),document.createTextNode(' · '),makeLink(clip.license,clip.licenseUrl));
+  byId('audio-credits').append(description);
+}
+updateAccent();
+compactReader.addEventListener('change',syncReaderLayout);
+syncReaderLayout();
+source.value=demonstration;
+refreshReader(true);
+setTimeout(() => {
+  packedContent('glossary').then(bytes=>{
+    state.glossary=JSON.parse(utf8.decode(bytes));
+    renderEntry(true);
+  }).catch(error=>{state.glossaryError=true; renderEntry(true); console.warn('离线词库未能加载',error);});
+  packedContent('chinese').then(bytes=>{
+    state.chinese=JSON.parse(utf8.decode(bytes));
+    state.chineseLoaded=true;
+    renderEntry(true);
+  }).catch(error=>{state.chineseError=true; renderEntry(true); console.warn('中文词库未能加载',error);});
+},60);
+
+</script>
+</body>
+</html>
